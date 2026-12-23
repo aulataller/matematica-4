@@ -7,6 +7,62 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 
 | Reel | Libro | Dirección |
 |---|---|---|
+| Dos escaleras, un rectángulo | Capítulo 1 §4.1 | `dos-escaleras` |
+| Cortar en tres, una y otra vez | Capítulo 1 §4.2 | `cortar-en-tres` |
+| Rebotes que no pasan de un tope | Capítulo 1 §4.2 | `suma-con-tope` |
+| Una escalera hacia el equilibrio | Capítulo 1 §5.1 | `escalera-al-equilibrio` |
+| Entre una hora y la siguiente | Capítulo 2 §1 | `media-hora` |
+| Una base apenas mayor que 1 | Capítulo 2 §2.2 | `escalones-de-una-potencia` |
+| Lo que le sobra al café | Capítulo 2 §3 | `cafe-que-se-enfria` |
+| Siempre tarda lo mismo | Capítulo 2 §4.2 | `tiempo-de-mitad` |
+| Atrás, pero no por mucho | Capítulo 2 §5 | `exponencial-contra-cubo` |
+| El exponente que falta | Capítulo 3 §1 | `buscar-el-exponente` |
+| Una regla que multiplica | Capítulo 3 §2 | `regla-de-calculo` |
+| Doblar el plano por la diagonal | Capítulo 3 §3 | `espejo-del-logaritmo` |
+| Una escala que multiplica | Capítulo 3 §5 | `escala-que-multiplica` |
+| Doblar o dar media vuelta | Capítulo 4 §1 | `par-o-impar` |
+| Lo que un cubo le saca a otro | Capítulo 4 §2 | `cubo-y-placas` |
+| Visto desde lejos | Capítulo 4 §3.2 | `curva-desde-lejos` |
+| Un signo por vez | Capítulo 4 §4 | `signos-por-factores` |
+| Partir por la mitad | Capítulo 4 §5 | `mitad-por-mitad` |
+| 48 cm de alambre | Capítulo 4 §5.1 | `caja-de-alambre` |
+| Dividir es armar un rectángulo | Capítulo 5 §1 | `rectangulo-y-resto` |
+| Bajar, multiplicar, sumar | Capítulo 5 §1.1 | `regla-de-ruffini` |
+| Cruzar o tocar | Capítulo 5 §4 | `cruzar-o-tocar` |
+| Una raíz bajo la lupa | Capítulo 5 §4.1 | `lupa-en-una-raiz` |
+| El máximo, donde dos cortes se juntan | Capítulo 5 §4.2 | `maximo-y-raiz-doble` |
+| Mover una hipérbola | Capítulo 6 §1 | `mover-una-hiperbola` |
+| Una hipérbola escondida | Capítulo 6 §2 | `hiperbola-escondida` |
+| Uno sobre una función | Capítulo 6 §3 | `uno-sobre-una-funcion` |
+| Cuando una asíntota se cierra | Capítulo 6 §4 | `asintota-o-hueco` |
+| Seno y coseno, sin triángulo | Capítulo 7 §2 | `punto-que-gira` |
+| Cuatro ángulos parientes | Capítulo 7 §3 | `cuatro-angulos` |
+| La tangente se escapa | Capítulo 7 §4 | `tangente-que-sube` |
+| ¿Cuántos ángulos tienen ese seno? | Capítulo 7 §5 | `angulos-con-igual-seno` |
+| La rueda dibuja una onda | Capítulo 7 §5.1 | `rueda-y-onda` |
+| Una altura, dos cuentas | Capítulo 8 §1 | `una-altura-dos-cuentas` |
+| ¿Cuánto vale ese cociente? | Capítulo 8 §1.1 | `seno-y-diametro` |
+| Pitágoras, menos dos rectángulos | Capítulo 8 §2.1 | `pitagoras-y-rectangulos` |
+| ¿Cuántos triángulos salen? | Capítulo 8 §3 | `cuantos-triangulos` |
+| Desde dónde medir | Capítulo 8 §4 | `desde-donde-medir` |
+| Todos los puntos que cumplen | Capítulo 9 §1 | `igual-distancia` |
+| El ángulo recto dibuja una curva | Capítulo 9 §2.1 | `angulo-recto-y-circulo` |
+| Una curva hecha de dobleces | Capítulo 9 §3 | `doblar-una-hoja` |
+| Todas las parábolas son la misma | Capítulo 9 §3.1 | `una-sola-parabola` |
+| Todas juntas al foco | Capítulo 9 §4 | `antena-parabolica` |
+| Por qué elevar al cuadrado | Capítulo 10 §1 | `elevar-al-cuadrado` |
+| El mejor centro | Capítulo 10 §1.1 | `mejor-centro` |
+| Correr y estirar una lista | Capítulo 10 §3 | `correr-y-estirar` |
+| Un presupuesto de cuadrados | Capítulo 10 §4 | `presupuesto-de-cuadrados` |
+| Va o no va | Capítulo 11 §1.2 | `va-o-no-va` |
+| Puntos y barras | Capítulo 11 §2 | `puntos-y-barras` |
+| Primero, lo obligatorio | Capítulo 11 §3.1 | `primero-lo-obligatorio` |
+| Por qué son 31 | Capítulo 11 §4.1 | `cuerdas-y-regiones` |
+| Emparejar las barras | Capítulo 12 §1 | `emparejar-barras` |
+| Dar vuelta la pregunta | Capítulo 12 §2 | `dar-vuelta-la-pregunta` |
+| Diez listas iguales | Capítulo 12 §3 | `diez-listas` |
+| Al menos un 6 | Capítulo 12 §4 | `al-menos-un-seis` |
+| ¿Pudo ser azar? | Capítulo 12 §5 | `pudo-ser-azar` |
 
 ## Estructura
 
