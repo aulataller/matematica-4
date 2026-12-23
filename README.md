@@ -3,7 +3,7 @@
 Microvideos verticales que acompañan el libro *Matemática 4*. Cada reel tiene una
 página propia, y los códigos QR del libro apuntan a esas páginas:
 
-    https://aulataller.github.io/matematica-4/r/<slug>/
+    https://aperisse.com.ar/matematica-4/r/<slug>/
 
 | Reel | Libro | Dirección |
 |---|---|---|
