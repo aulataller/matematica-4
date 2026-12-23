@@ -1,5 +1,454 @@
 {
   "libro": "Matemática 4",
   "base_url": "https://aulataller.github.io/matematica-4",
-  "reels": []
+  "reels": [
+    {
+      "slug": "dos-escaleras",
+      "titulo": "Dos escaleras, un rectángulo",
+      "capitulo": "C1",
+      "seccion": "§4.1",
+      "tema": "Suma de una sucesión aritmética",
+      "poster_s": 69
+    },
+    {
+      "slug": "cortar-en-tres",
+      "titulo": "Cortar en tres, una y otra vez",
+      "capitulo": "C1",
+      "seccion": "§4.2",
+      "tema": "Suma de una sucesión geométrica",
+      "poster_s": 70
+    },
+    {
+      "slug": "suma-con-tope",
+      "titulo": "Rebotes que no pasan de un tope",
+      "capitulo": "C1",
+      "seccion": "§4.2",
+      "tema": "Sumas geométricas con tope",
+      "poster_s": 69
+    },
+    {
+      "slug": "escalera-al-equilibrio",
+      "titulo": "Una escalera hacia el equilibrio",
+      "capitulo": "C1",
+      "seccion": "§5.1",
+      "tema": "Recurrencias y equilibrio",
+      "poster_s": 70
+    },
+    {
+      "slug": "media-hora",
+      "titulo": "Entre una hora y la siguiente",
+      "capitulo": "C2",
+      "seccion": "§1",
+      "tema": "Exponente racional",
+      "poster_s": 70
+    },
+    {
+      "slug": "escalones-de-una-potencia",
+      "titulo": "Una base apenas mayor que 1",
+      "capitulo": "C2",
+      "seccion": "§2.2",
+      "tema": "Crecimiento exponencial sin tope",
+      "poster_s": 69
+    },
+    {
+      "slug": "cafe-que-se-enfria",
+      "titulo": "Lo que le sobra al café",
+      "capitulo": "C2",
+      "seccion": "§3",
+      "tema": "Exponencial trasladada",
+      "poster_s": 69
+    },
+    {
+      "slug": "tiempo-de-mitad",
+      "titulo": "Siempre tarda lo mismo",
+      "capitulo": "C2",
+      "seccion": "§4.2",
+      "tema": "Vida media",
+      "poster_s": 69
+    },
+    {
+      "slug": "exponencial-contra-cubo",
+      "titulo": "Atrás, pero no por mucho",
+      "capitulo": "C2",
+      "seccion": "§5",
+      "tema": "Exponencial y potencia",
+      "poster_s": 69
+    },
+    {
+      "slug": "buscar-el-exponente",
+      "titulo": "El exponente que falta",
+      "capitulo": "C3",
+      "seccion": "§1",
+      "tema": "Logaritmo",
+      "poster_s": 69
+    },
+    {
+      "slug": "regla-de-calculo",
+      "titulo": "Una regla que multiplica",
+      "capitulo": "C3",
+      "seccion": "§2",
+      "tema": "Logaritmo de un producto",
+      "poster_s": 69
+    },
+    {
+      "slug": "espejo-del-logaritmo",
+      "titulo": "Doblar el plano por la diagonal",
+      "capitulo": "C3",
+      "seccion": "§3",
+      "tema": "Función logarítmica",
+      "poster_s": 69
+    },
+    {
+      "slug": "escala-que-multiplica",
+      "titulo": "Una escala que multiplica",
+      "capitulo": "C3",
+      "seccion": "§5",
+      "tema": "Escala logarítmica",
+      "poster_s": 69
+    },
+    {
+      "slug": "par-o-impar",
+      "titulo": "Doblar o dar media vuelta",
+      "capitulo": "C4",
+      "seccion": "§1",
+      "tema": "Funciones pares e impares",
+      "poster_s": 70
+    },
+    {
+      "slug": "cubo-y-placas",
+      "titulo": "Lo que un cubo le saca a otro",
+      "capitulo": "C4",
+      "seccion": "§2",
+      "tema": "Polinomios",
+      "poster_s": 69
+    },
+    {
+      "slug": "curva-desde-lejos",
+      "titulo": "Visto desde lejos",
+      "capitulo": "C4",
+      "seccion": "§3.2",
+      "tema": "Comportamiento lejos del 0",
+      "poster_s": 69
+    },
+    {
+      "slug": "signos-por-factores",
+      "titulo": "Un signo por vez",
+      "capitulo": "C4",
+      "seccion": "§4",
+      "tema": "Signo de un producto",
+      "poster_s": 69
+    },
+    {
+      "slug": "mitad-por-mitad",
+      "titulo": "Partir por la mitad",
+      "capitulo": "C4",
+      "seccion": "§5",
+      "tema": "Bisección",
+      "poster_s": 69
+    },
+    {
+      "slug": "caja-de-alambre",
+      "titulo": "48 cm de alambre",
+      "capitulo": "C4",
+      "seccion": "§5.1",
+      "tema": "Volumen máximo",
+      "poster_s": 69
+    },
+    {
+      "slug": "rectangulo-y-resto",
+      "titulo": "Dividir es armar un rectángulo",
+      "capitulo": "C5",
+      "seccion": "§1",
+      "tema": "División de polinomios",
+      "poster_s": 69
+    },
+    {
+      "slug": "regla-de-ruffini",
+      "titulo": "Bajar, multiplicar, sumar",
+      "capitulo": "C5",
+      "seccion": "§1.1",
+      "tema": "Regla de Ruffini",
+      "poster_s": 70
+    },
+    {
+      "slug": "cruzar-o-tocar",
+      "titulo": "Cruzar o tocar",
+      "capitulo": "C5",
+      "seccion": "§4",
+      "tema": "Multiplicidad de una raíz",
+      "poster_s": 69
+    },
+    {
+      "slug": "lupa-en-una-raiz",
+      "titulo": "Una raíz bajo la lupa",
+      "capitulo": "C5",
+      "seccion": "§4.1",
+      "tema": "Cerca de una raíz",
+      "poster_s": 69
+    },
+    {
+      "slug": "maximo-y-raiz-doble",
+      "titulo": "El máximo, donde dos cortes se juntan",
+      "capitulo": "C5",
+      "seccion": "§4.2",
+      "tema": "Máximo y raíz doble",
+      "poster_s": 69
+    },
+    {
+      "slug": "mover-una-hiperbola",
+      "titulo": "Mover una hipérbola",
+      "capitulo": "C6",
+      "seccion": "§1",
+      "tema": "Hipérbola y asíntotas",
+      "poster_s": 69
+    },
+    {
+      "slug": "hiperbola-escondida",
+      "titulo": "Una hipérbola escondida",
+      "capitulo": "C6",
+      "seccion": "§2",
+      "tema": "Función homográfica",
+      "poster_s": 69
+    },
+    {
+      "slug": "uno-sobre-una-funcion",
+      "titulo": "Uno sobre una función",
+      "capitulo": "C6",
+      "seccion": "§3",
+      "tema": "Función recíproca",
+      "poster_s": 70
+    },
+    {
+      "slug": "asintota-o-hueco",
+      "titulo": "Cuando una asíntota se cierra",
+      "capitulo": "C6",
+      "seccion": "§4",
+      "tema": "Asíntotas y huecos",
+      "poster_s": 70
+    },
+    {
+      "slug": "punto-que-gira",
+      "titulo": "Seno y coseno, sin triángulo",
+      "capitulo": "C7",
+      "seccion": "§2",
+      "tema": "Seno y coseno de cualquier ángulo",
+      "poster_s": 70
+    },
+    {
+      "slug": "cuatro-angulos",
+      "titulo": "Cuatro ángulos parientes",
+      "capitulo": "C7",
+      "seccion": "§3",
+      "tema": "Ángulos relacionados",
+      "poster_s": 71
+    },
+    {
+      "slug": "tangente-que-sube",
+      "titulo": "La tangente se escapa",
+      "capitulo": "C7",
+      "seccion": "§4",
+      "tema": "Tangente",
+      "poster_s": 71
+    },
+    {
+      "slug": "angulos-con-igual-seno",
+      "titulo": "¿Cuántos ángulos tienen ese seno?",
+      "capitulo": "C7",
+      "seccion": "§5",
+      "tema": "Ecuaciones con seno",
+      "poster_s": 70
+    },
+    {
+      "slug": "rueda-y-onda",
+      "titulo": "La rueda dibuja una onda",
+      "capitulo": "C7",
+      "seccion": "§5.1",
+      "tema": "La onda del seno",
+      "poster_s": 71
+    },
+    {
+      "slug": "una-altura-dos-cuentas",
+      "titulo": "Una altura, dos cuentas",
+      "capitulo": "C8",
+      "seccion": "§1",
+      "tema": "Teorema del seno",
+      "poster_s": 71
+    },
+    {
+      "slug": "seno-y-diametro",
+      "titulo": "¿Cuánto vale ese cociente?",
+      "capitulo": "C8",
+      "seccion": "§1.1",
+      "tema": "Circunferencia circunscripta",
+      "poster_s": 71
+    },
+    {
+      "slug": "pitagoras-y-rectangulos",
+      "titulo": "Pitágoras, menos dos rectángulos",
+      "capitulo": "C8",
+      "seccion": "§2.1",
+      "tema": "Teorema del coseno",
+      "poster_s": 73
+    },
+    {
+      "slug": "cuantos-triangulos",
+      "titulo": "¿Cuántos triángulos salen?",
+      "capitulo": "C8",
+      "seccion": "§3",
+      "tema": "Datos con dos soluciones",
+      "poster_s": 71
+    },
+    {
+      "slug": "desde-donde-medir",
+      "titulo": "Desde dónde medir",
+      "capitulo": "C8",
+      "seccion": "§4",
+      "tema": "Error al medir de lejos",
+      "poster_s": 70
+    },
+    {
+      "slug": "igual-distancia",
+      "titulo": "Todos los puntos que cumplen",
+      "capitulo": "C9",
+      "seccion": "§1",
+      "tema": "Lugar geométrico",
+      "poster_s": 71
+    },
+    {
+      "slug": "angulo-recto-y-circulo",
+      "titulo": "El ángulo recto dibuja una curva",
+      "capitulo": "C9",
+      "seccion": "§2.1",
+      "tema": "Circunferencia y ángulo recto",
+      "poster_s": 71
+    },
+    {
+      "slug": "doblar-una-hoja",
+      "titulo": "Una curva hecha de dobleces",
+      "capitulo": "C9",
+      "seccion": "§3",
+      "tema": "Foco y directriz",
+      "poster_s": 73
+    },
+    {
+      "slug": "una-sola-parabola",
+      "titulo": "Todas las parábolas son la misma",
+      "capitulo": "C9",
+      "seccion": "§3.1",
+      "tema": "Semejanza de parábolas",
+      "poster_s": 70
+    },
+    {
+      "slug": "antena-parabolica",
+      "titulo": "Todas juntas al foco",
+      "capitulo": "C9",
+      "seccion": "§4",
+      "tema": "Propiedad del foco",
+      "poster_s": 73
+    },
+    {
+      "slug": "elevar-al-cuadrado",
+      "titulo": "Por qué elevar al cuadrado",
+      "capitulo": "C10",
+      "seccion": "§1",
+      "tema": "Varianza y desvío estándar",
+      "poster_s": 70
+    },
+    {
+      "slug": "mejor-centro",
+      "titulo": "El mejor centro",
+      "capitulo": "C10",
+      "seccion": "§1.1",
+      "tema": "Media y cuadrados",
+      "poster_s": 69
+    },
+    {
+      "slug": "correr-y-estirar",
+      "titulo": "Correr y estirar una lista",
+      "capitulo": "C10",
+      "seccion": "§3",
+      "tema": "Cambio de unidad",
+      "poster_s": 70
+    },
+    {
+      "slug": "presupuesto-de-cuadrados",
+      "titulo": "Un presupuesto de cuadrados",
+      "capitulo": "C10",
+      "seccion": "§4",
+      "tema": "Desigualdad de Chebyshev",
+      "poster_s": 73
+    },
+    {
+      "slug": "va-o-no-va",
+      "titulo": "Va o no va",
+      "capitulo": "C11",
+      "seccion": "§1.2",
+      "tema": "Subconjuntos",
+      "poster_s": 70
+    },
+    {
+      "slug": "puntos-y-barras",
+      "titulo": "Puntos y barras",
+      "capitulo": "C11",
+      "seccion": "§2",
+      "tema": "Grupos con repetición",
+      "poster_s": 73
+    },
+    {
+      "slug": "primero-lo-obligatorio",
+      "titulo": "Primero, lo obligatorio",
+      "capitulo": "C11",
+      "seccion": "§3.1",
+      "tema": "Repartos con mínimos",
+      "poster_s": 70
+    },
+    {
+      "slug": "cuerdas-y-regiones",
+      "titulo": "Por qué son 31",
+      "capitulo": "C11",
+      "seccion": "§4.1",
+      "tema": "Regiones del círculo",
+      "poster_s": 73
+    },
+    {
+      "slug": "emparejar-barras",
+      "titulo": "Emparejar las barras",
+      "capitulo": "C12",
+      "seccion": "§1",
+      "tema": "Probabilidad total",
+      "poster_s": 71
+    },
+    {
+      "slug": "dar-vuelta-la-pregunta",
+      "titulo": "Dar vuelta la pregunta",
+      "capitulo": "C12",
+      "seccion": "§2",
+      "tema": "Condición al revés",
+      "poster_s": 71
+    },
+    {
+      "slug": "diez-listas",
+      "titulo": "Diez listas iguales",
+      "capitulo": "C12",
+      "seccion": "§3",
+      "tema": "Cantidad exacta de éxitos",
+      "poster_s": 71
+    },
+    {
+      "slug": "al-menos-un-seis",
+      "titulo": "Al menos un 6",
+      "capitulo": "C12",
+      "seccion": "§4",
+      "tema": "Al menos un éxito",
+      "poster_s": 70
+    },
+    {
+      "slug": "pudo-ser-azar",
+      "titulo": "¿Pudo ser azar?",
+      "capitulo": "C12",
+      "seccion": "§5",
+      "tema": "Decidir con probabilidades",
+      "poster_s": 73
+    }
+  ]
 }
