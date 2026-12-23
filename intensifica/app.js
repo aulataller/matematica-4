@@ -6,6 +6,7 @@
 
   // Cada bloque del libro tiene su color (estilo.css)
   const bloque = N => LIBRO.bloques.findIndex(b => b[2].includes(N)) % 4 + 1;
+  // El nombre viejo se conserva para no perder el avance de quien ya empezó
   const CLAVE = 'recupera-m' + LIBRO.n;
 
   // Lo que hizo cada estudiante queda solo en su navegador.
@@ -57,7 +58,7 @@
     casa: '<path d="M3.5 11L12 4l8.5 7M6 9.500V20h12V9.5"/>'
   };
   const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
-  const PASOS = [['diagnostico', 'Diagnóstico', 'Descubrí qué te falta.', 'piensa'], ['ruta', 'Mi ruta', 'Estudiá los temas que te faltan.', 'arma'], ['resumen', 'Resumen', 'Repasá con ejemplos.', 'lee'], ['examen', 'Examen', 'Probate antes de rendir.', 'escribe']];
+  const PASOS = [['diagnostico', 'Diagnóstico', 'Descubrí cuánto ya sabés.', 'piensa'], ['ruta', 'Mi ruta', 'Avanzá tema por tema.', 'arma'], ['resumen', 'Resumen', 'Repasá con ejemplos.', 'lee'], ['examen', 'Examen', 'Comprobá cuánto avanzaste.', 'escribe']];
   const cab = (k, titulo) => { const p = PASOS.find(p => p[0] === k); return `<header class="cab"><div><h1>${titulo || p[1]}</h1><p>${p[2]}</p></div>${conejo(p[3])}</header>`; };
 
   // ---------- Portada con los 14 capítulos ----------
@@ -65,12 +66,12 @@
     const s = leerGuardado(clave(N)), a = s.av;
     if (a && a[0] === a[1]) return 'Completo';
     if (a && a[0]) return `${a[0]} de ${a[1]} temas`;
-    if (a && a[2] > 0) return `${a[2]} para estudiar`;
+    if (a && a[2] > 0) return `${a[2]} para practicar`;
     if (a && a[2] === 0) return 'Diagnóstico: todo bien';
     return s.paso ? 'Empezado' : '';
   };
   const portada = () => {
-    return `<header class="tapa"><div><p>${LIBRO.titulo}</p><h1>Recuperá lo que te falta</h1></div>${conejo('magia')}</header>
+    return `<header class="tapa"><div><p>${LIBRO.titulo}</p><h1>Intensificá y llegá más lejos</h1></div>${conejo('magia')}</header>
     <p class="lema">Preguntale a tu docente qué contenidos entran.</p>
     <h2>Elegí un capítulo</h2>
     ${LIBRO.bloques.map(([b, t, l], i) => `<section class="bl" data-b="${i % 4 + 1}"><h3 class="bloque">${t}</h3><ul class="caps">${l.map(N => `<li><a href="#${N}"><i>${N}</i><b>${LIBRO.caps[N][0]}</b><small>${avance(N)}</small></a></li>`).join('')}</ul></section>`).join('')}
@@ -83,9 +84,9 @@
   const ejerExamen = (x, i, st, id) => `<section class="ex" id="ex${id}">
     ${x.q[0] ? `<div class="par">${x.q[0]}</div>` : ''}${x.q[1] ? `<ol type="a">${x.q[1].map(q => `<li>${q}</li>`).join('')}</ol>` : ''}
     ${st.exVista[id] ? `<div class="res"><h3>Una resolución posible</h3>${x.res.map(r => `<div class="par">${r}</div>`).join('')}</div>
-      <details class="mas"><summary>¿Cuándo alcanza?</summary><p class="si"><b>Alcanza.</b> ${x.si}</p><p class="no"><b>Todavía no.</b> ${x.no}</p></details>
+      <details class="mas"><summary>¿Cuándo alcanza?</summary><p class="si"><b>Alcanza.</b> ${x.si}</p><p class="no"><b>Para revisar.</b> ${x.no}</p></details>
       <h3>¿Cómo te fue?</h3>
-      <div class="tres">${['Me salió', 'A medias', 'No me salió'].map((o, k) => `<button data-ex="${id}" data-v="${k}" aria-pressed="${st.ex[id] === k}">${o}</button>`).join('')}</div>`
+      <div class="tres">${['Me salió', 'A medias', 'Lo practico'].map((o, k) => `<button data-ex="${id}" data-v="${k}" aria-pressed="${st.ex[id] === k}">${o}</button>`).join('')}</div>`
       : `<button class="btn" data-ver="${id}">Ver la resolución</button>`}</section>`;
   const examenVista = (l, st, repaso) => {
     const marc = l.filter(e => st.ex[e.id] !== undefined).length; exN = Math.min(exN, l.length - 1); const e = l[exN];
@@ -114,7 +115,7 @@
       return `${i ? '' : cab('diagnostico')}<p class="prog"><progress max="${N}" value="${i + 1}" aria-label="Avance"></progress><span>${i + 1} de ${N}</span></p>
       <div class="preg">${d.q}</div>
       <div class="ops">${d.ops.map((o, k) => `<button data-d="${k}" aria-pressed="${e === k}">${o}</button>`).join('')}
-      <button data-d="-1" class="nose" aria-pressed="${e === -1}">Todavía no lo sé</button></div>
+      <button data-d="-1" class="nose" aria-pressed="${e === -1}">Lo quiero aprender</button></div>
       ${i ? '<button class="lk" data-ir="-1">Pregunta anterior</button>' : ''}`;
     },
 
@@ -123,7 +124,7 @@
       return `${cab('ruta')}
       ${mapa(pend)}
       <a class="btn" href="${ir(sig ? sig.id : 'examen')}">${sig ? (hechos(sig) ? 'Seguir con ' : 'Empezar por ') + sig.t.toLowerCase() : 'Ir al examen'}</a>
-      ${diagHecho() ? '' : `<p class="guia"><a href="${ir('diagnostico')}">Hacé el diagnóstico</a> y te marcamos qué estudiar.</p>`}`;
+      ${diagHecho() ? '' : `<p class="guia"><a href="${ir('diagnostico')}">Hacé el diagnóstico</a> y te armamos la ruta.</p>`}`;
     },
 
     resumen() {
@@ -146,7 +147,7 @@
     const sig = siguiente();
     const c = id => { const t = tema(id), ok = practicado(t) || !pend.includes(t), e = practicado(t) ? 'Practicado' : ok ? 'Ya lo sabés' : hechos(t) ? `${hechos(t)} de ${t.ej.length}` : ''; return `<a href="${ir(id)}" class="${ok ? 'ok' : ''} ${t === sig ? 'sig' : ''}"><b>${t.t}</b>${e ? `<span>${e}</span>` : ''}</a>`; };
     const cx = (f, i) => f.length === 1 ? 150 : 75 + 150 * i;
-    return `<nav class="mapa" aria-label="Qué tema hace falta para cuál">${CAP.mapa.map((f, k) => {
+    return `<nav class="mapa" aria-label="Qué tema ayuda a cuál">${CAP.mapa.map((f, k) => {
       const ant = CAP.mapa[k - 1], fl = ant ? f.flatMap((id, i) => ant.flatMap((a, j) => tema(id).antes.includes(a) ? [[cx(ant, j), cx(f, i)]] : [])) : [];
       return `${ant ? `<svg viewBox="0 0 300 26" aria-hidden="true">${fl.map(([u, v]) => `<path d="M${u + (v - u) * .27} 0L${v - (v - u) * .04} 21" ${PUNTA}/>`).join('')}</svg>` : ''}<div class="f${f.length}">${f.map(c).join('')}</div>`;
     }).join('')}</nav>`;
@@ -154,9 +155,9 @@
 
   const resultado = () => {
     const pend = pendientes();
-    return `<header class="cab"><div><h1>${pend.length ? `Ya sabés ${T.length - pend.length} de ${T.length} temas` : 'Ya sabés todo esto'}</h1><p>${pend.length ? 'Estudiá los que faltan.' : 'Pasá al examen.'}</p></div>${conejo(pend.length ? 'arma' : 'magia')}</header>
-    <ul class="diag">${T.map(t => { const f = fallas(t.id); return `<li class="${f.length ? 'falta' : 'bien'}">${f.length ? `<details><summary><b>${t.t}</b><span>Para estudiar</span></summary>
-      ${f.map(({ d, i }) => `<div><div class="gris">${d.q}</div><p>${S.diag[i] < 0 ? 'Todavía no lo sabías.' : `Elegiste: ${d.ops[S.diag[i]].replace(/\.$/, '')}. ${d.err[S.diag[i]]}`}</p></div>`).join('')}</details>` : `<p><b>${t.t}</b><span>Ya lo sabés</span></p>`}</li>`; }).join('')}</ul>
+    return `<header class="cab"><div><h1>${pend.length ? (pend.length < T.length ? `Ya sabés ${T.length - pend.length} de ${T.length} temas` : 'Tu ruta está lista') : 'Ya sabés todo esto'}</h1><p>${pend.length ? 'Seguí con estos temas.' : 'Pasá al examen.'}</p></div>${conejo(pend.length ? 'arma' : 'magia')}</header>
+    <ul class="diag">${T.map(t => { const f = fallas(t.id); return `<li class="${f.length ? 'falta' : 'bien'}">${f.length ? `<details><summary><b>${t.t}</b><span>En tu ruta</span></summary>
+      ${f.map(({ d, i }) => `<div><div class="gris">${d.q}</div><p>${S.diag[i] < 0 ? 'Lo vas a ver en este tema.' : `Elegiste: ${d.ops[S.diag[i]].replace(/\.$/, '')}. ${d.err[S.diag[i]]}`}</p></div>`).join('')}</details>` : `<p><b>${t.t}</b><span>Ya lo sabés</span></p>`}</li>`; }).join('')}</ul>
     <a class="btn" href="${ir(pend.length ? 'ruta' : 'examen')}">${pend.length ? 'Ver mi ruta' : 'Ir al examen'}</a><p><button class="lk" data-rediag>Repetir el diagnóstico</button></p>`;
   };
 
@@ -268,7 +269,7 @@
       nav.hidden = !N; $('#arriba').hidden = !N;
       $('#arriba').innerHTML = N ? `<a href="${t ? ir('ruta') : r === 'inicio' ? '#' : ir('')}">${t ? 'Mi ruta' : r === 'inicio' ? 'Capítulos' : `Capítulo ${N}`}</a><span>${r === 'inicio' ? '' : LIBRO.caps[N][0]}</span>` : '';
       nav.innerHTML = !N ? '' : [['', 'Inicio', 'casa'], ...PASOS.map(z => [z[0], z[1], z[0]])].map(([d, x, i]) => `<a href="${ir(d)}" ${(sel === 'inicio' ? '' : sel) === d ? 'aria-current="page"' : ''}>${ic(i)}<span>${x}</span></a>`).join('');
-      document.title = (N ? (t ? t.t : LIBRO.caps[N][0]) + ' · ' : '') + 'Recuperá ' + LIBRO.titulo;
+      document.title = (N ? (t ? t.t : LIBRO.caps[N][0]) + ' · ' : '') + 'Intensificá ' + LIBRO.titulo;
       juntar(app); if (arriba) scrollTo(0, 0);
     };
     if (arriba) await suave(pintar, d); else pintar();
@@ -284,7 +285,7 @@
     const eq = (u, v) => d.ops ? u === v : iguales(u, v), bien = eq(valor, d.ops ? d.ok : d.r);
     const sinSimplificar = bien && d.r?.irr && valor.b !== d.r.b;
     if (bien && !sinSimplificar) { s.e = 'ok'; s.m = ''; }
-    else s.m = sinSimplificar ? 'El valor está bien. Falta escribirlo con la fracción que no se puede simplificar más.' : 'Todavía no. ' + ((d.err.find(([x]) => eq(valor, x)) || [])[1] || 'Revisá los pasos en tu hoja o abrí una pista.');
+    else s.m = sinSimplificar ? 'El valor está bien. Ahora escribilo con la fracción que no se puede simplificar más.' : 'Probá otra vez. ' + ((d.err.find(([x]) => eq(valor, x)) || [])[1] || 'Revisá los pasos en tu hoja o abrí una pista.');
     guardar(); redibujarEj(t, i, s.e === 'ok' ? '.res' : '.msj');
   };
 
