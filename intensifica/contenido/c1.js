@@ -65,7 +65,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
   return svg(300, 2 * r + 60, s, rot);
 }
 CAPS[1] = conMat({
-  num: 1, titulo: 'Sucesiones: listas que siguen una regla', corto: 'sucesiones', neg: true,
+  num: 1, titulo: 'Sucesiones: aritméticas y geométricas', corto: 'sucesiones', neg: true,
   mapa: [['regla'], ['aritmetica', 'geometrica'], ['sumarit', 'sumgeo'], ['equilibrio']],
   fuera: 'Quedan afuera la sucesión de Fibonacci (sección 1, página 8) y el gráfico en escalera del equilibrio (sección 5.1, página 16): si entran, estudialos del libro.',
   previo: 'Este capítulo usa la función lineal, de Matemática 2. El libro la repasa en la página 9.',
@@ -73,7 +73,7 @@ CAPS[1] = conMat({
 
   temas: [
     {
-      id: 'regla', t: 'La regla de una sucesión', sec: 'Sección 1', pag: '7 y 8', antes: [],
+      id: 'regla', t: 'Término general y recurrencia', sec: 'Sección 1', pag: '7 y 8', antes: [],
       meta: 'Calcular términos con las dos clases de regla.',
       esencial: [
         ['Una sucesión es una lista ordenada que sigue una regla.', 'Cada número es un término. {a_n} es el que ocupa el lugar {n}.'],
@@ -193,7 +193,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'sumarit', t: 'Sumar una aritmética', sec: 'Sección 4.1', pag: '11 y 12', antes: ['aritmetica'],
+      id: 'sumarit', t: 'Suma de una sucesión aritmética', sec: 'Sección 4.1', pag: '11 y 12', antes: ['aritmetica'],
       meta: 'Sumar muchos términos sin sumarlos de a uno.',
       esencial: [
         ['El primero más el último da lo mismo que el segundo más el anteúltimo.', 'Al avanzar, uno sube {d} y el otro baja {d}.'],
@@ -233,7 +233,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'sumgeo', t: 'Sumar una geométrica', sec: 'Sección 4.2', pag: '12 a 14', antes: ['geometrica'],
+      id: 'sumgeo', t: 'Suma de una sucesión geométrica', sec: 'Sección 4.2', pag: '12 a 14', antes: ['geometrica'],
       meta: 'Sumar términos que se multiplican siempre por lo mismo.',
       esencial: [
         ['Multiplicá toda la suma por la razón y restá.', 'Casi todos los términos se repiten y se anulan.'],
@@ -271,7 +271,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'equilibrio', t: 'Multiplicar y sumar', sec: 'Sección 5', pag: '14 a 17', antes: ['sumgeo'],
+      id: 'equilibrio', t: 'Recurrencias lineales', sec: 'Sección 5', pag: '14 a 17', antes: ['sumgeo'],
       meta: 'Encontrar la cantidad que no cambia y ver si la sucesión se acerca a ella.',
       esencial: [
         ['La regla es {a_{n + 1} = q · a_n + s}.', 'En cada paso se multiplica y después se suma.'],

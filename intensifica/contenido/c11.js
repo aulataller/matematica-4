@@ -67,7 +67,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 // Fila de puntos y barras: '**|*|**'
 const fila = (t, y = 22) => [...t].map((c, i) => c === '*' ? C(20 + i * 26, y, 7, 'n') : L(20 + i * 26, y - 14, 20 + i * 26, y + 14, 'gr')).join('');
 CAPS[11] = conMat({
-  num: 11, titulo: 'Contar con repetición: elegir la cuenta', corto: 'contar con repetición',
+  num: 11, titulo: 'Combinatoria: conteo con repetición', corto: 'combinatoria',
   mapa: [['listas'], ['almenos', 'subconjuntos', 'barras'], ['minimos'], ['elegir']],
   fuera: 'Quedan afuera las regiones del círculo (sección 4.1, página 141): si entran, estudialas del libro.',
   previo: 'Este capítulo usa el principio multiplicativo y el número combinatorio, de Matemática 2 y 3.',
@@ -75,10 +75,10 @@ CAPS[11] = conMat({
 
   temas: [
     {
-      id: 'listas', t: 'Listas con repetición', sec: 'Sección 1', pag: '136', antes: [],
+      id: 'listas', t: 'Variaciones con repetición', sec: 'Sección 1', pag: '136', antes: [],
       meta: 'Decidir qué va en la base y qué en el exponente.',
       esencial: [
-        ['Una lista tiene lugares. Cada lugar se llena con una opción.', ''],
+        ['Una lista tiene lugares. Cada lugar se llena con una opción.', 'Si las opciones se pueden repetir, son variaciones con repetición.'],
         ['Si se puede repetir, en cada lugar hay siempre {n} opciones.', 'Con {k} lugares, hay {n^k} listas.'],
         ['El exponente cuenta los lugares; la base, las opciones.', 'Primero preguntate cuántas decisiones se toman.'],
         ['Si un lugar tiene otra cantidad de opciones, multiplicá por esa.', 'Por ejemplo, si el primero no puede ser 0.']
@@ -103,11 +103,11 @@ CAPS[11] = conMat({
       ]
     },
     {
-      id: 'almenos', t: 'Al menos uno', sec: 'Sección 1.1', pag: '136', antes: ['listas'],
+      id: 'almenos', t: 'Conteo por el complemento', sec: 'Sección 1.1', pag: '136', antes: ['listas'],
       meta: 'Contar lo que no sirve y restar.',
       esencial: [
         ['"Al menos uno" quiere decir uno o más.', ''],
-        ['Lo contrario es "ninguno".', 'Es un solo caso, mucho más fácil de contar.'],
+        ['Lo contrario es "ninguno".', 'Es el complemento: un solo caso, mucho más fácil de contar.'],
         ['Con al menos uno = todas − las que no tienen ninguno.', ''],
         ['"Exactamente uno" es otra cosa.', 'No incluye las que tienen dos o más.']
       ],
@@ -216,7 +216,7 @@ CAPS[11] = conMat({
       ]
     },
     {
-      id: 'elegir', t: 'Elegir la cuenta', sec: 'Sección 4', pag: '140 y 141', antes: ['minimos'],
+      id: 'elegir', t: 'Elección del método de conteo', sec: 'Sección 4', pag: '140 y 141', antes: ['minimos'],
       meta: 'Decidir qué cuenta corresponde a cada situación.',
       esencial: [
         ['Escribí dos resultados posibles antes de contar.', ''],

@@ -77,7 +77,7 @@ CAPS[12] = conMat({
 
   temas: [
     {
-      id: 'total', t: 'Separar en casos', sec: 'Sección 1', pag: '146 y 147', antes: [],
+      id: 'total', t: 'Probabilidad total', sec: 'Sección 1', pag: '146 y 147', antes: [],
       meta: 'Calcular una probabilidad sumando las ramas que sirven.',
       esencial: [
         ['Separá en casos que no se superpongan y cubran todo.', ''],
@@ -105,13 +105,13 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'vuelta', t: 'Dar vuelta la condición', sec: 'Sección 2', pag: '147 y 148', antes: ['total'],
+      id: 'vuelta', t: 'Teorema de Bayes', sec: 'Sección 2', pag: '147 y 148', antes: ['total'],
       meta: 'Ir del resultado a la causa.',
       esencial: [
         ['"Tarde dado B" y "B dado tarde" son dos preguntas distintas.', 'Cambia el total que se mira.'],
         ['Pensá en 1.000 casos y armá una tabla.', ''],
         ['Quedate solo con los que cumplen la condición.', 'Ese es el nuevo total.'],
-        ['Con probabilidades: la rama que interesa, dividida por la suma de las que sirven.', '']
+        ['Con probabilidades: la rama que interesa, dividida por la suma de las que sirven.', 'Es el teorema de Bayes.']
       ],
       fig: () => tabla(['Empresa', 'Pedidos', 'Tarde'], [['A', '800', '80'], ['B', '200', '80'], ['Total', '1.000', '160']]),
       ejemplo: {
@@ -133,7 +133,7 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'exactos', t: 'Una cantidad exacta de éxitos', sec: 'Sección 3', pag: '148 a 150', antes: [],
+      id: 'exactos', t: 'Pruebas repetidas: cantidad exacta de éxitos', sec: 'Sección 3', pag: '148 a 150', antes: [],
       meta: 'Calcular la probabilidad de tener exactamente {k} éxitos en {n} pruebas.',
       esencial: [
         ['Primero, una lista con {k} éxitos.', 'Su probabilidad es {p^k · (1 − p)^{n − k}}.'],
@@ -163,7 +163,7 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'almenos', t: 'Cuántas veces hay que probar', sec: 'Sección 4', pag: '150 a 152', antes: ['exactos'],
+      id: 'almenos', t: 'Probabilidad de al menos un éxito', sec: 'Sección 4', pag: '150 a 152', antes: ['exactos'],
       meta: 'Calcular la probabilidad de al menos un éxito y despejar cuántas pruebas hacen falta.',
       esencial: [
         ['Lo contrario de "al menos uno" es "ninguno".', ''],
@@ -191,7 +191,7 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'azar', t: '¿Pudo ser azar?', sec: 'Sección 5', pag: '152 a 154', antes: ['almenos'],
+      id: 'azar', t: 'Decisiones con probabilidad', sec: 'Sección 5', pag: '152 a 154', antes: ['almenos'],
       meta: 'Medir qué tan raro sería un resultado si solo actuara el azar.',
       esencial: [
         ['Suponé que todo pasó por azar.', ''],

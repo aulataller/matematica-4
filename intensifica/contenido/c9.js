@@ -65,7 +65,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
   return svg(300, 2 * r + 60, s, rot);
 }
 CAPS[9] = conMat({
-  num: 9, titulo: 'Lugares geométricos: todos los puntos que cumplen', corto: 'lugares geométricos', neg: true,
+  num: 9, titulo: 'Lugares geométricos: circunferencia y parábola', corto: 'lugares geométricos', neg: true,
   mapa: [['mediatriz'], ['circunferencia', 'parabola'], ['foco'], ['zonas']],
   fuera: 'Queda afuera la prueba de que todas las parábolas tienen la misma forma (sección 3.1, página 117): si entra, estudiala del libro.',
   previo: 'Este capítulo usa la distancia entre dos puntos, de Matemática 3, y la mediatriz, de Matemática 2.',
@@ -102,7 +102,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'circunferencia', t: 'La circunferencia', sec: 'Sección 2', pag: '112 a 115', antes: ['mediatriz'],
+      id: 'circunferencia', t: 'Ecuación de la circunferencia', sec: 'Sección 2', pag: '112 a 115', antes: ['mediatriz'],
       meta: 'Escribir y leer la ecuación de una circunferencia.',
       esencial: [
         ['Son los puntos que están a distancia {r} del centro.', ''],
@@ -130,7 +130,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'parabola', t: 'La parábola con un punto y una recta', sec: 'Sección 3', pag: '115 a 117', antes: ['mediatriz'],
+      id: 'parabola', t: 'La parábola: foco y directriz', sec: 'Sección 3', pag: '115 a 117', antes: ['mediatriz'],
       meta: 'Encontrar la ecuación con el foco y la directriz.',
       esencial: [
         ['Es el conjunto de puntos a igual distancia de un punto y de una recta.', 'El punto es el foco. La recta es la directriz.'],
@@ -188,7 +188,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'zonas', t: 'Combinar condiciones', sec: 'Sección 5', pag: '121 y 122', antes: ['foco'],
+      id: 'zonas', t: 'Intersección de lugares geométricos', sec: 'Sección 5', pag: '121 y 122', antes: ['foco'],
       meta: 'Dibujar la zona que cumple varias condiciones a la vez.',
       esencial: [
         ['Escribí cada condición con coordenadas.', '"A no más de 4 de (0; 0)": {x^2 + y^2 ≤ 16}.'],

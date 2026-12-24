@@ -74,7 +74,7 @@
     return `<header class="tapa"><div><p>${LIBRO.titulo}</p><h1>Intensificá y llegá más lejos</h1></div>${conejo('magia')}</header>
     <p class="lema">Preguntale a tu docente qué contenidos entran.</p>
     <h2>Elegí un capítulo</h2>
-    ${LIBRO.bloques.map(([b, t, l], i) => `<section class="bl" data-b="${i % 4 + 1}"><h3 class="bloque">${t}</h3><ul class="caps">${l.map(N => `<li><a href="#${N}"><i>${N}</i><b>${LIBRO.caps[N][0]}</b><small>${avance(N)}</small></a></li>`).join('')}</ul></section>`).join('')}
+    ${LIBRO.bloques.map(([b, t, l], i) => `<section class="bl" data-b="${i % 4 + 1}"><h3 class="bloque">${t}</h3><ul class="caps">${l.map(N => `<li><a href="#${N}"><i>${N}</i><b>${LIBRO.caps[N][0]}</b>${LIBRO.caps[N][2] ? `<em>${LIBRO.caps[N][2]}</em>` : ''}<small>${avance(N)}</small></a></li>`).join('')}</ul></section>`).join('')}
     <footer>Tus respuestas quedan solo en este navegador.</footer>`;
   };
 
@@ -102,7 +102,7 @@
     inicio() {
       const f = diagHecho() ? pendientes().length : 0, h = [diagHecho() ? 'Hecho' : '', diagHecho() ? (f ? temas(f) : 'Todo bien') : '', '', Object.keys(S.ex).length ? `${Object.keys(S.ex).length} de ${CAP.examen.length}` : ''];
       const act = !diagHecho() ? 0 : siguiente() ? 1 : 3;
-      return `<header class="tapa cap"><b class="numero">${CAP.num}</b><div><h1>${LIBRO.caps[CAP.num][0]}</h1></div></header>
+      return `<header class="tapa cap"><b class="numero">${CAP.num}</b><div><h1>${LIBRO.caps[CAP.num][0]}</h1>${LIBRO.caps[CAP.num][2] ? `<p>${LIBRO.caps[CAP.num][2]}</p>` : ''}</div></header>
       <ol class="pasos4">${PASOS.map(([k, t, q, p], i) => `<li class="${i === act ? 'act' : ''} ${i === 0 && diagHecho() ? 'hecho' : ''}"><a href="${ir(k)}">${i === act ? conejo(p) : ''}<span class="dib">${ic(k)}</span><b>${t}</b><span>${q}</span>${i === act ? `<em>${i ? 'Seguir' : Object.keys(S.diag).length ? 'Seguir' : 'Empezar'}</em>` : h[i] ? `<small>${h[i]}</small>` : ''}</a></li>`).join('')}</ol>
       <details class="mas"><summary>¿Qué entra en tu examen?</summary><p>Preguntale a tu docente. ${CAP.fuera || ''}</p>${CAP.previo ? `<p>${CAP.previo}</p>` : ''}</details>
       <footer>${borrar()}</footer>`;

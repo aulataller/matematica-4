@@ -76,7 +76,7 @@ const puntosEn = (l, a, b, paso, { m, s, rot = '', y = 0, t = '' } = {}) => {
 const listas = [[-3, -1, 0, 1, 3], [-4, 1, 1, 1, 1], [-1, -1, -1, -1, 4], [-6, -2, 0, 2, 6], [-7, -1, 1, 7], [-5, -5, 5, 5], [-2, -2, -2, -2, 8], [-2, -2, 2, 2]];
 const listaCon = m => mezclar(elegir(...listas)).map(v => v + m);
 CAPS[10] = conMat({
-  num: 10, titulo: 'Varianza y desvío estándar: medir cuánto varían los datos', corto: 'varianza y desvío estándar', neg: true,
+  num: 10, titulo: 'Varianza y desvío estándar: medidas de dispersión', corto: 'varianza y desvío estándar', neg: true,
   mapa: [['cuadrados'], ['calcular'], ['frecuencias', 'cambio'], ['estandar'], ['lejos']],
   fuera: 'Quedan afuera las pruebas con letras (secciones 1.1, 2.1, 3 y 4, páginas 126 a 133): si entran, estudialas del libro.',
   previo: 'Este capítulo usa la media y el desvío medio, de Matemática 2.',
@@ -84,7 +84,7 @@ CAPS[10] = conMat({
 
   temas: [
     {
-      id: 'cuadrados', t: 'Por qué elevar al cuadrado', sec: 'Sección 1', pag: '126 a 128', antes: [],
+      id: 'cuadrados', t: 'Definición de varianza y desvío estándar', sec: 'Sección 1', pag: '126 a 128', antes: [],
       meta: 'Explicar qué ve la varianza que el desvío medio no ve.',
       esencial: [
         ['La varianza es la media de los cuadrados de las diferencias con la media.', ''],
@@ -114,7 +114,7 @@ CAPS[10] = conMat({
       ]
     },
     {
-      id: 'calcular', t: 'Calcular varianza y desvío', sec: 'Sección 2', pag: '128', antes: ['cuadrados'],
+      id: 'calcular', t: 'Cálculo de la varianza y el desvío estándar', sec: 'Sección 2', pag: '128', antes: ['cuadrados'],
       meta: 'Hacer la cuenta paso a paso, con un control en el medio.',
       esencial: [
         ['Primero, la media.', 'Suma dividida por la cantidad de datos.'],
@@ -198,7 +198,7 @@ CAPS[10] = conMat({
       ]
     },
     {
-      id: 'estandar', t: 'Medir en desvíos', sec: 'Sección 3.1', pag: '131', antes: ['cambio'],
+      id: 'estandar', t: 'Valor estandarizado', sec: 'Sección 3.1', pag: '131', antes: ['cambio'],
       meta: 'Comparar valores de grupos distintos.',
       esencial: [
         ['El valor estandarizado dice a cuántos desvíos de la media está un dato.', '{z = [x − media/σ]}'],
@@ -226,7 +226,7 @@ CAPS[10] = conMat({
       ]
     },
     {
-      id: 'lejos', t: 'Cuánto puede quedar lejos', sec: 'Sección 4', pag: '132 a 134', antes: ['estandar'],
+      id: 'lejos', t: 'Desigualdad de Chebyshev', sec: 'Sección 4', pag: '132 a 134', antes: ['estandar'],
       meta: 'Acotar qué parte de los datos puede estar lejos de la media.',
       esencial: [
         ['A {k} desvíos o más hay, a lo sumo, {[1/k^2]} de los datos.', 'Vale para {k > 1}. Es la desigualdad de Chebyshev.'],
