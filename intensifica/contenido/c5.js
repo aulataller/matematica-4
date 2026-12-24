@@ -67,7 +67,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 // Esquema de la disposición corta: coeficientes, número y resultados
 const ruffini = (cs, a) => { const b = [cs[0]]; for (let i = 1; i < cs.length; i++) b.push(cs[i] + a * b[i - 1]); return { b, h: tabla(null, [['', ...cs.map(c => `<b>${n(c)}</b>`)], [n(a), '', ...b.slice(0, -1).map(v => n(a * v))], ['', ...b.map((v, i) => i === b.length - 1 ? `<b>${n(v)}</b>` : n(v))]]) }; };
 CAPS[5] = conMat({
-  num: 5, titulo: 'Dividir y factorizar: desarmar un polinomio', corto: 'dividir y factorizar', neg: true,
+  num: 5, titulo: 'Polinomios: división, raíces y factorización', corto: 'polinomios', neg: true,
   mapa: [['dividir'], ['resto'], ['raices', 'repetidas'], ['ecuaciones']],
   fuera: 'Quedan afuera la división por un polinomio de grado 2 (sección 1, página 59) y las pruebas de unicidad y de las raíces fraccionarias (páginas 60 y 64): si entran, estudialas del libro.',
   previo: 'Este capítulo usa <a href="#4/signos">raíces y signo</a> (capítulo 4) y la fórmula resolvente, de Matemática 3.',
@@ -75,7 +75,7 @@ CAPS[5] = conMat({
 
   temas: [
     {
-      id: 'dividir', t: 'Dividir polinomios', sec: 'Sección 1', pag: '59 a 61', antes: [],
+      id: 'dividir', t: 'División de polinomios', sec: 'Sección 1', pag: '59 a 61', antes: [],
       meta: 'Dividir por {x − a} y controlar el resultado.',
       esencial: [
         ['Dividendo = divisor · cociente + resto.', 'Igual que con los naturales. El resto es 0 o tiene menor grado que el divisor.'],
@@ -105,7 +105,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'resto', t: 'El resto y los factores', sec: 'Sección 2', pag: '61 a 63', antes: ['dividir'],
+      id: 'resto', t: 'Teorema del resto y factorización', sec: 'Sección 2', pag: '61 a 63', antes: ['dividir'],
       meta: 'Saber el resto sin dividir y reconocer un factor.',
       esencial: [
         ['El resto de dividir {P} por {x − a} es {P(a)}.', 'Porque en {a} el divisor vale 0 y solo queda el resto.'],
@@ -132,7 +132,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'raices', t: 'Buscar raíces y factorizar', sec: 'Sección 3', pag: '63 a 65', antes: ['resto'],
+      id: 'raices', t: 'Raíces enteras y racionales', sec: 'Sección 3', pag: '63 a 65', antes: ['resto'],
       meta: 'Armar la lista de candidatas y factorizar por completo.',
       esencial: [
         ['Si los coeficientes son enteros, una raíz entera divide al término independiente.', 'En {x^3 − 4x^2 + x + 6} se prueban 1, 2, 3, 6 y sus opuestos.'],
@@ -162,7 +162,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'repetidas', t: 'Raíces repetidas', sec: 'Sección 4', pag: '65 a 68', antes: ['resto'],
+      id: 'repetidas', t: 'Multiplicidad de una raíz', sec: 'Sección 4', pag: '65 a 68', antes: ['resto'],
       meta: 'Saber si el gráfico cruza el eje o solo lo toca.',
       esencial: [
         ['La multiplicidad es cuántas veces aparece el factor.', 'En {(x − 2)^3(x + 1)^2}, el 2 tiene multiplicidad 3 y el −1, 2.'],
@@ -191,7 +191,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones', sec: 'Sección 5', pag: '68 a 70', antes: ['raices', 'repetidas'],
+      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones polinómicas', sec: 'Sección 5', pag: '68 a 70', antes: ['raices', 'repetidas'],
       meta: 'Resolver sin perder soluciones.',
       esencial: [
         ['Llevá todo a un miembro y factorizá.', 'Un producto es 0 solo si algún factor es 0.'],

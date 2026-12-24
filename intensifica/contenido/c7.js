@@ -73,7 +73,7 @@ CAPS[7] = conMat({
 
   temas: [
     {
-      id: 'giros', t: 'Ángulos que giran', sec: 'Sección 1', pag: '87 y 88', antes: [],
+      id: 'giros', t: 'Ángulos orientados de cualquier medida', sec: 'Sección 1', pag: '87 y 88', antes: [],
       meta: 'Saber dónde termina un giro de cualquier medida.',
       esencial: [
         ['Se mide desde la parte positiva del eje horizontal.', 'Al revés que las agujas del reloj es positivo; en el mismo sentido, negativo.'],
@@ -101,7 +101,7 @@ CAPS[7] = conMat({
       ]
     },
     {
-      id: 'circulo', t: 'La circunferencia de radio 1', sec: 'Sección 2', pag: '88 y 89', antes: ['giros'],
+      id: 'circulo', t: 'La circunferencia trigonométrica', sec: 'Sección 2', pag: '88 y 89', antes: ['giros'],
       meta: 'Leer el seno y el coseno como coordenadas, con su signo.',
       esencial: [
         ['El punto que está a {α} es {(cos α; sen α)}.', 'Primero el coseno, que es horizontal. Después el seno, que es vertical.'],
@@ -130,7 +130,7 @@ CAPS[7] = conMat({
       ]
     },
     {
-      id: 'simetrias', t: 'De cualquier ángulo a uno agudo', sec: 'Sección 3', pag: '89 a 92', antes: ['circulo'],
+      id: 'simetrias', t: 'Reducción al primer cuadrante', sec: 'Sección 3', pag: '89 a 92', antes: ['circulo'],
       meta: 'Calcular seno y coseno con el ángulo agudo relacionado.',
       esencial: [
         ['Desde 180°: {180° − α} o {180° + α}.', 'Desde 360°: {360° − α}, que termina donde {−α}.'],
@@ -159,7 +159,7 @@ CAPS[7] = conMat({
       ]
     },
     {
-      id: 'tangente', t: 'La tangente', sec: 'Sección 4', pag: '92 a 94', antes: ['circulo'],
+      id: 'tangente', t: 'La tangente y la pendiente de una recta', sec: 'Sección 4', pag: '92 a 94', antes: ['circulo'],
       meta: 'Usar la tangente como pendiente de una recta.',
       esencial: [
         ['{tg α = [sen α/cos α]}', 'No existe donde el coseno es 0: 90° y 270°.'],
@@ -186,7 +186,7 @@ CAPS[7] = conMat({
       ]
     },
     {
-      id: 'buscar', t: 'Encontrar todos los ángulos', sec: 'Sección 5', pag: '94 y 95', antes: ['simetrias'],
+      id: 'buscar', t: 'Ecuaciones trigonométricas', sec: 'Sección 5', pag: '94 y 95', antes: ['simetrias'],
       meta: 'Encontrar los dos ángulos de una vuelta que tienen un seno o un coseno dado.',
       esencial: [
         ['La calculadora da un solo ángulo.', 'En una vuelta suele haber dos.'],
@@ -215,7 +215,7 @@ CAPS[7] = conMat({
       ]
     },
     {
-      id: 'onda', t: 'Una altura que va y viene', sec: 'Sección 5.1', pag: '95 a 97', antes: ['buscar'],
+      id: 'onda', t: 'Un movimiento periódico', sec: 'Sección 5.1', pag: '95 a 97', antes: ['buscar'],
       meta: 'Escribir y usar la altura de un punto que da vueltas.',
       esencial: [
         ['Altura = centro + radio · seno del ángulo girado.', 'Vale si empieza a la altura del centro y sube.'],

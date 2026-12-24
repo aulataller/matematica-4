@@ -65,7 +65,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
   return svg(300, 2 * r + 60, s, rot);
 }
 CAPS[4] = conMat({
-  num: 4, titulo: 'Funciones polinómicas: potencias que se suman', corto: 'funciones polinómicas', neg: true,
+  num: 4, titulo: 'Funciones polinómicas: gráfico, raíces y signo', corto: 'funciones polinómicas', neg: true,
   mapa: [['potencias'], ['cubica', 'lejos'], ['signos'], ['aproximar']],
   fuera: 'Queda afuera la prueba de que el volumen de la caja de alambre no pasa de 64 cm³ (sección 5.1, página 56): si entra, estudiala del libro.',
   previo: 'Este capítulo usa trasladar gráficos y la función cuadrática, de Matemática 3.',
@@ -106,7 +106,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'cubica', t: 'La cúbica movida', sec: 'Sección 2', pag: '47 a 50', antes: ['potencias'],
+      id: 'cubica', t: 'La función cúbica y sus traslaciones', sec: 'Sección 2', pag: '47 a 50', antes: ['potencias'],
       meta: 'Leer el centro y el crecimiento, y despejar con raíz cúbica.',
       esencial: [
         ['{x^3} crece siempre.', 'El número mayor tiene el cubo mayor, también entre negativos.'],
@@ -200,7 +200,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'aproximar', t: 'Acercarse a una raíz', sec: 'Sección 5', pag: '54 a 57', antes: ['signos'],
+      id: 'aproximar', t: 'Aproximación de raíces y de máximos', sec: 'Sección 5', pag: '54 a 57', antes: ['signos'],
       meta: 'Encerrar una raíz o un máximo con una tabla que se afina.',
       esencial: [
         ['Si cambia de signo entre dos entradas, en el medio hay una raíz.', 'Vale porque el gráfico no tiene saltos.'],
