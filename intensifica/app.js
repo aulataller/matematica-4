@@ -71,7 +71,7 @@
     return s.paso ? 'Empezado' : '';
   };
   const portada = () => {
-    return `<header class="tapa"><div><p>${LIBRO.titulo}</p><h1>Intensificá y llegá más lejos</h1></div>${conejo('magia')}</header>
+    return `<header class="tapa"><div><p>Intensificá ${LIBRO.titulo}</p><h1>Retomá desde lo que ya sabés</h1></div>${conejo('magia')}</header>
     <p class="lema">Preguntale a tu docente qué contenidos entran.</p>
     <h2>Elegí un capítulo</h2>
     ${LIBRO.bloques.map(([b, t, l], i) => `<section class="bl" data-b="${i % 4 + 1}"><h3 class="bloque">${t}</h3><ul class="caps">${l.map(N => `<li><a href="#${N}"><i>${N}</i><b>${LIBRO.caps[N][0]}</b>${LIBRO.caps[N][2] ? `<em>${LIBRO.caps[N][2]}</em>` : ''}<small>${avance(N)}</small></a></li>`).join('')}</ul></section>`).join('')}
