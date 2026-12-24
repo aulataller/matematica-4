@@ -83,3 +83,9 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 
 Para reemplazar un video ya impreso en el libro se sobrescribe el MP4 con el mismo
 slug: el QR sigue funcionando. Nunca cambiar ni borrar un slug que ya está en un QR impreso.
+
+## Ejercicios
+
+`ejercicios/N/` tiene los ejercicios con gráficos del capítulo N: la página, la hoja para imprimir y las respuestas.
+El QR de la primera página de cada capítulo del libro abre `https://aperisse.com.ar/matematica-4/ejercicios/N/`:
+esas direcciones van impresas y no se cambian.
