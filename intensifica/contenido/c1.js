@@ -67,13 +67,13 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[1] = conMat({
   num: 1, titulo: 'Sucesiones: aritméticas y geométricas', corto: 'sucesiones', neg: true,
   mapa: [['regla'], ['aritmetica', 'geometrica'], ['sumarit', 'sumgeo'], ['equilibrio']],
-  fuera: 'Quedan afuera la sucesión de Fibonacci (sección 1, página 8) y el gráfico en escalera del equilibrio (sección 5.1, página 16): si entran, estudialos del libro.',
-  previo: 'Este capítulo usa la función lineal, de Matemática 2. El libro la repasa en la página 9.',
+  fuera: 'Quedan afuera la sucesión de Fibonacci (sección 1, página 9) y el gráfico en escalera del equilibrio (sección 5.1, página 17): si entran, estudialos del libro.',
+  previo: 'Este capítulo usa la función lineal, de Matemática 2. El libro la repasa en la página 10.',
   pregunta: '¿conviene cobrar siempre lo mismo o empezar con poco y duplicar?',
 
   temas: [
     {
-      id: 'regla', t: 'Término general y recurrencia', sec: 'Sección 1', pag: '7 y 8', antes: [],
+      id: 'regla', t: 'Término general y recurrencia', sec: 'Sección 1', pag: '8 y 9', antes: [],
       meta: 'Calcular términos con las dos clases de regla.',
       esencial: [
         ['Una sucesión es una lista ordenada que sigue una regla.', 'Cada número es un término. {a_n} es el que ocupa el lugar {n}.'],
@@ -115,7 +115,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'aritmetica', t: 'Sucesiones aritméticas', sec: 'Sección 2', pag: '8 a 10', antes: ['regla'],
+      id: 'aritmetica', t: 'Sucesiones aritméticas', sec: 'Sección 2', pag: '9 a 11', antes: ['regla'],
       meta: 'Encontrar cualquier término cuando siempre se suma lo mismo.',
       esencial: [
         ['Es aritmética si se suma siempre el mismo número.', 'Ese número es la diferencia, {d}. Puede ser negativa.'],
@@ -154,7 +154,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'geometrica', t: 'Sucesiones geométricas', sec: 'Sección 3', pag: '10 y 11', antes: ['regla'],
+      id: 'geometrica', t: 'Sucesiones geométricas', sec: 'Sección 3', pag: '11 y 12', antes: ['regla'],
       meta: 'Encontrar cualquier término cuando siempre se multiplica por lo mismo.',
       esencial: [
         ['Es geométrica si se multiplica siempre por el mismo número.', 'Ese número es la razón, {q}.'],
@@ -193,7 +193,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'sumarit', t: 'Suma de una sucesión aritmética', sec: 'Sección 4.1', pag: '11 y 12', antes: ['aritmetica'],
+      id: 'sumarit', t: 'Suma de una sucesión aritmética', sec: 'Sección 4.1', pag: '12 y 13', antes: ['aritmetica'],
       meta: 'Sumar muchos términos sin sumarlos de a uno.',
       esencial: [
         ['El primero más el último da lo mismo que el segundo más el anteúltimo.', 'Al avanzar, uno sube {d} y el otro baja {d}.'],
@@ -233,7 +233,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'sumgeo', t: 'Suma de una sucesión geométrica', sec: 'Sección 4.2', pag: '12 a 14', antes: ['geometrica'],
+      id: 'sumgeo', t: 'Suma de una sucesión geométrica', sec: 'Sección 4.2', pag: '14 y 15', antes: ['geometrica'],
       meta: 'Sumar términos que se multiplican siempre por lo mismo.',
       esencial: [
         ['Multiplicá toda la suma por la razón y restá.', 'Casi todos los términos se repiten y se anulan.'],
@@ -271,7 +271,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'equilibrio', t: 'Recurrencias lineales', sec: 'Sección 5', pag: '14 a 17', antes: ['sumgeo'],
+      id: 'equilibrio', t: 'Recurrencias lineales', sec: 'Sección 5', pag: '16 a 19', antes: ['sumgeo'],
       meta: 'Encontrar la cantidad que no cambia y ver si la sucesión se acerca a ella.',
       esencial: [
         ['La regla es {a_{n + 1} = q · a_n + s}.', 'En cada paso se multiplica y después se suma.'],

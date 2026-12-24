@@ -67,13 +67,13 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[6] = conMat({
   num: 6, titulo: 'Funciones racionales: asíntotas y ecuaciones', corto: 'funciones racionales', neg: true,
   mapa: [['hiperbola'], ['homografica', 'reciproca'], ['huecos'], ['ecuaciones']],
-  fuera: 'Queda afuera la condición general para que un cociente de dos lineales sea una hipérbola (sección 2, página 75): si entra, estudiala del libro.',
+  fuera: 'Queda afuera la condición general para que un cociente de dos lineales sea una hipérbola (sección 2, página 78): si entra, estudiala del libro.',
   previo: 'Este capítulo usa <a href="#5/dividir">dividir</a> y <a href="#5/raices">factorizar polinomios</a> (capítulo 5).',
   pregunta: '¿se puede llegar al 0 % agregando agua?',
 
   temas: [
     {
-      id: 'hiperbola', t: 'Traslaciones de la hipérbola', sec: 'Sección 1', pag: '72 a 74', antes: [],
+      id: 'hiperbola', t: 'Traslaciones de la hipérbola', sec: 'Sección 1', pag: '75 a 77', antes: [],
       meta: 'Leer las asíntotas en la fórmula y dibujar el gráfico.',
       esencial: [
         ['{y = [k/x − h] + v} es la hipérbola {[k/x]} trasladada.', 'Se corre {h} hacia la derecha y sube {v}.'],
@@ -104,7 +104,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'homografica', t: 'Función homográfica', sec: 'Sección 2', pag: '74 a 76', antes: ['hiperbola'],
+      id: 'homografica', t: 'Función homográfica', sec: 'Sección 2', pag: '77 a 79', antes: ['hiperbola'],
       meta: 'Llevar el cociente a la forma de una hipérbola movida.',
       esencial: [
         ['Dividí numerador por denominador.', 'Queda cociente + {[resto/divisor]}: una hipérbola movida.'],
@@ -132,7 +132,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'reciproca', t: 'El gráfico del recíproco de una función', sec: 'Sección 3', pag: '76 a 78', antes: ['hiperbola'],
+      id: 'reciproca', t: 'El gráfico del recíproco de una función', sec: 'Sección 3', pag: '79 a 81', antes: ['hiperbola'],
       meta: 'Dibujar {[1/g]} mirando el gráfico de {g}.',
       esencial: [
         ['Donde {g} vale 0, {[1/g]} no existe.', 'Si {g} es un polinomio, ahí hay una asíntota vertical.'],
@@ -161,7 +161,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'huecos', t: 'Asíntota o hueco', sec: 'Sección 4', pag: '78 a 80', antes: ['homografica', 'reciproca'],
+      id: 'huecos', t: 'Asíntota o hueco', sec: 'Sección 4', pag: '81 a 83', antes: ['homografica', 'reciproca'],
       meta: 'Decidir qué pasa donde se anula el denominador y qué pasa lejos del 0.',
       esencial: [
         ['Factorizá y simplificá.', 'Se simplifican factores, no términos.'],
@@ -189,7 +189,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones racionales', sec: 'Sección 5', pag: '80 a 83', antes: ['huecos'],
+      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones racionales', sec: 'Sección 5', pag: '83 a 85', antes: ['huecos'],
       meta: 'Resolver con la incógnita en el denominador, sin aceptar soluciones falsas.',
       esencial: [
         ['Anotá primero las entradas prohibidas.', 'Son las que anulan un denominador.'],
