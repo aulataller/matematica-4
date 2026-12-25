@@ -59,7 +59,7 @@ def pagina(titulo, cuerpo, nivel):
 <body>
 <main>
 {cuerpo}
-<footer><a href="{pre}">Todos los reels de {LIBRO}</a> · Ediciones del Aula Taller</footer>
+<footer><a href="{pre}">Todos los reels de {LIBRO}</a> · Ediciones del Aula Taller<br>© 2026 Alexis Marcelo Perissé</footer>
 </main>
 </body>
 </html>
@@ -107,5 +107,5 @@ indice = f"""<p class="libro">Ediciones del Aula Taller</p>
 <h1>Reels de {LIBRO}</h1>
 {lista}"""
 (RAIZ / "index.html").write_text(pagina("Reels", indice, 0).replace(
-    f'<footer><a href="">Todos los reels de {LIBRO}</a> · Ediciones del Aula Taller</footer>', ""), encoding="utf-8")
+    f'<footer><a href="">Todos los reels de {LIBRO}</a> · Ediciones del Aula Taller<br>© 2026 Alexis Marcelo Perissé</footer>', '<footer>© 2026 Alexis Marcelo Perissé</footer>'), encoding="utf-8")
 print(f"{len(items)} reels generados")
