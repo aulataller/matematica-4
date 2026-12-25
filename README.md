@@ -87,5 +87,6 @@ slug: el QR sigue funcionando. Nunca cambiar ni borrar un slug que ya está en u
 ## Ejercicios
 
 `ejercicios/N/` tiene los ejercicios con gráficos del capítulo N: la página, la hoja para imprimir y las respuestas.
+El último ejercicio de cada capítulo es un problema con video: `video.mp4` es el enunciado y `final.mp4`, el desenlace, que va arriba de sus respuestas.
 El QR de la primera página de cada capítulo del libro abre `https://aperisse.com.ar/matematica-4/ejercicios/N/`:
 esas direcciones van impresas y no se cambian.
