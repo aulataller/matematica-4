@@ -77,7 +77,7 @@ const lado3 = (a, b, g) => Math.sqrt(a * a + b * b - 2 * a * b * cosg(g)), angul
 CAPS[8] = conMat({
   num: 8, titulo: 'Teoremas del seno y del coseno: resolución de triángulos', corto: 'teoremas del seno y del coseno',
   mapa: [['seno'], ['coseno'], ['angulos', 'elegir'], ['medir']],
-  fuera: 'Quedan afuera el área con el radio (sección 1, página 107) y el error de las mediciones (sección 4, páginas 115 y 116): si entran, estudialos del libro.',
+  fuera: 'Quedan afuera el área con el radio (sección 1, página 107) y el error de las mediciones (sección 4, páginas 114 y 115): si entran, estudialos del libro.',
   previo: 'Este capítulo usa seno y coseno de <a href="#7/simetrias">ángulos obtusos</a> (capítulo 7) y triángulos rectángulos, de Matemática 3.',
   pregunta: '¿qué ancho tiene el río?',
 
@@ -142,7 +142,7 @@ CAPS[8] = conMat({
       ]
     },
     {
-      id: 'angulos', t: 'Cálculo de los ángulos a partir de los lados', sec: 'Sección 2.2', pag: '111', antes: ['coseno'],
+      id: 'angulos', t: 'Cálculo de los ángulos a partir de los lados', sec: 'Sección 2.2', pag: '110 y 111', antes: ['coseno'],
       meta: 'Calcular un ángulo con los tres lados.',
       esencial: [
         ['Con tres lados, despejá el coseno.', '{cos C = [a^2 + b^2 − c^2/2ab]}'],
@@ -170,7 +170,7 @@ CAPS[8] = conMat({
       ]
     },
     {
-      id: 'elegir', t: 'Resolución de triángulos: qué teorema usar', sec: 'Sección 3', pag: '111 a 114', antes: ['coseno'],
+      id: 'elegir', t: 'Resolución de triángulos: qué teorema usar', sec: 'Sección 3', pag: '111 a 113', antes: ['coseno'],
       meta: 'Elegir el teorema según los datos y reconocer el caso con dos triángulos.',
       esencial: [
         ['¿Conocés un lado y su ángulo opuesto? Teorema del seno.', ''],
@@ -199,7 +199,7 @@ CAPS[8] = conMat({
       ]
     },
     {
-      id: 'medir', t: 'Distancias y alturas inaccesibles', sec: 'Sección 4', pag: '114 a 116', antes: ['angulos', 'elegir'],
+      id: 'medir', t: 'Distancias y alturas inaccesibles', sec: 'Sección 4', pag: '113 a 115', antes: ['angulos', 'elegir'],
       meta: 'Armar el triángulo de una situación y resolverlo.',
       esencial: [
         ['Hacé un dibujo con los datos.', 'Una distancia y dos ángulos alcanzan.'],
