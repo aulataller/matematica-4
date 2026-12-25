@@ -71,13 +71,13 @@ const orden3 = c => c === 0 ? [0, 1, 2] : c === 1 ? [1, 0, 2] : [1, 2, 0], mezcl
 CAPS[12] = conMat({
   num: 12, titulo: 'Probabilidad total y pruebas repetidas', corto: 'probabilidad total y pruebas repetidas',
   mapa: [['total', 'exactos'], ['vuelta', 'almenos'], ['azar']],
-  fuera: 'Queda afuera el problema de los cumpleaños (sección 4, página 161): si entra, estudialo del libro.',
+  fuera: 'Queda afuera el problema de los cumpleaños (sección 4, página 158): si entra, estudialo del libro.',
   previo: 'Este capítulo usa árboles y probabilidad condicional, de Matemática 3, y <a href="#3">logaritmos</a> (capítulo 3).',
   pregunta: '¿se puede aprobar un examen contestando al azar?',
 
   temas: [
     {
-      id: 'total', t: 'Probabilidad total', sec: 'Sección 1', pag: '155 a 157', antes: [],
+      id: 'total', t: 'Probabilidad total', sec: 'Sección 1', pag: '153 a 155', antes: [],
       meta: 'Calcular una probabilidad sumando las ramas que sirven.',
       esencial: [
         ['Separá en casos que no se superpongan y cubran todo.', ''],
@@ -105,7 +105,7 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'vuelta', t: 'Teorema de Bayes', sec: 'Sección 2', pag: '157 y 158', antes: ['total'],
+      id: 'vuelta', t: 'Teorema de Bayes', sec: 'Sección 2', pag: '155 y 156', antes: ['total'],
       meta: 'Ir del resultado a la causa.',
       esencial: [
         ['"Tarde dado B" y "B dado tarde" son dos preguntas distintas.', 'Cambia el total que se mira.'],
@@ -133,7 +133,7 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'exactos', t: 'Pruebas repetidas: cantidad exacta de éxitos', sec: 'Sección 3', pag: '158 y 159', antes: [],
+      id: 'exactos', t: 'Pruebas repetidas: cantidad exacta de éxitos', sec: 'Sección 3', pag: '156 y 157', antes: [],
       meta: 'Calcular la probabilidad de tener exactamente {k} éxitos en {n} pruebas.',
       esencial: [
         ['Primero, una lista con {k} éxitos.', 'Su probabilidad es {p^k · (1 − p)^{n − k}}.'],
@@ -163,7 +163,7 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'almenos', t: 'Probabilidad de al menos un éxito', sec: 'Sección 4', pag: '160 y 161', antes: ['exactos'],
+      id: 'almenos', t: 'Probabilidad de al menos un éxito', sec: 'Sección 4', pag: '157 y 158', antes: ['exactos'],
       meta: 'Calcular la probabilidad de al menos un éxito y despejar cuántas pruebas hacen falta.',
       esencial: [
         ['Lo contrario de "al menos uno" es "ninguno".', ''],
@@ -191,7 +191,7 @@ CAPS[12] = conMat({
       ]
     },
     {
-      id: 'azar', t: 'Decisiones con probabilidad', sec: 'Sección 5', pag: '161 a 163', antes: ['almenos'],
+      id: 'azar', t: 'Decisiones con probabilidad', sec: 'Sección 5', pag: '159 y 160', antes: ['almenos'],
       meta: 'Medir qué tan raro sería un resultado si solo actuara el azar.',
       esencial: [
         ['Suponé que todo pasó por azar.', ''],

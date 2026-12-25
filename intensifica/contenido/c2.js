@@ -67,13 +67,13 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[2] = conMat({
   num: 2, titulo: 'Función exponencial: crecimiento y decrecimiento', corto: 'función exponencial', neg: true,
   mapa: [['entre'], ['funcion'], ['mover', 'encontrar'], ['comparar']],
-  fuera: 'Quedan afuera los exponentes irracionales (sección 1, página 22) y las pruebas de la sección 2.2 (página 24) y de la 5 (páginas 30 y 31): si entran, estudialos del libro.',
+  fuera: 'Quedan afuera los exponentes irracionales (sección 1, página 23) y las pruebas de la sección 2.2 (página 25) y de la 5 (páginas 31 y 32): si entran, estudialos del libro.',
   previo: 'Este capítulo usa <a href="#1/geometrica">sucesiones geométricas</a> (capítulo 1).',
   pregunta: '¿cuánto medicamento queda a mitad de camino entre dos mediciones?',
 
   temas: [
     {
-      id: 'entre', t: 'Potencias de exponente real', sec: 'Sección 1', pag: '21 y 22', antes: [],
+      id: 'entre', t: 'Potencias de exponente real', sec: 'Sección 1', pag: '22 y 23', antes: [],
       meta: 'Calcular el factor de medio período, o de un tercio.',
       esencial: [
         ['En tiempos iguales se multiplica siempre por el mismo factor.', 'También en medias horas o en tercios de hora.'],
@@ -110,7 +110,7 @@ CAPS[2] = conMat({
       ]
     },
     {
-      id: 'funcion', t: 'La función exponencial y su gráfico', sec: 'Sección 2', pag: '22 a 25', antes: ['entre'],
+      id: 'funcion', t: 'La función exponencial y su gráfico', sec: 'Sección 2', pag: '23 a 26', antes: ['entre'],
       meta: 'Reconocer si crece o decrece y a qué se acerca.',
       esencial: [
         ['{f(x) = a^x}, con {a} positivo y distinto de 1.', 'La incógnita está en el exponente. Se puede usar cualquier real.'],
@@ -147,7 +147,7 @@ CAPS[2] = conMat({
       ]
     },
     {
-      id: 'mover', t: 'Transformaciones del gráfico', sec: 'Sección 3', pag: '25 a 27', antes: ['funcion'],
+      id: 'mover', t: 'Transformaciones del gráfico', sec: 'Sección 3', pag: '26 a 28', antes: ['funcion'],
       meta: 'Leer la asíntota, el corte vertical y el crecimiento en la fórmula.',
       esencial: [
         ['{y = k · a^x + c}', 'Se estira con {k} y se sube con {c}.'],
@@ -186,7 +186,7 @@ CAPS[2] = conMat({
       ]
     },
     {
-      id: 'encontrar', t: 'La fórmula a partir de dos datos', sec: 'Sección 4', pag: '27 a 30', antes: ['funcion'],
+      id: 'encontrar', t: 'La fórmula a partir de dos datos', sec: 'Sección 4', pag: '28 a 31', antes: ['funcion'],
       meta: 'Pasar de dos datos o de un porcentaje a la fórmula.',
       esencial: [
         ['Crecer 5 % es multiplicar por 1,05. Bajar 5 %, por 0,95.', 'La base es {1 + [p/100]} o {1 − [p/100]}.'],
@@ -222,7 +222,7 @@ CAPS[2] = conMat({
       ]
     },
     {
-      id: 'comparar', t: 'Crecimiento lineal, cuadrático y exponencial', sec: 'Sección 5', pag: '30 a 32', antes: ['encontrar'],
+      id: 'comparar', t: 'Crecimiento lineal, cuadrático y exponencial', sec: 'Sección 5', pag: '31 a 33', antes: ['encontrar'],
       meta: 'Reconocer en una tabla si es lineal, cuadrática o exponencial.',
       esencial: [
         ['Miralas con entradas a pasos iguales.', 'Si no, las restas y los cocientes engañan.'],

@@ -106,7 +106,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'cubica', t: 'La función cúbica y sus traslaciones', sec: 'Sección 2', pag: '52 a 54', antes: ['potencias'],
+      id: 'cubica', t: 'La función cúbica y sus traslaciones', sec: 'Sección 2', pag: '53 y 54', antes: ['potencias'],
       meta: 'Leer el centro y el crecimiento, y despejar con raíz cúbica.',
       esencial: [
         ['{x^3} crece siempre.', 'El número mayor tiene el cubo mayor, también entre negativos.'],
@@ -138,7 +138,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'lejos', t: 'Grado y qué pasa lejos', sec: 'Sección 3', pag: '54 a 57', antes: ['potencias'],
+      id: 'lejos', t: 'Grado y qué pasa lejos', sec: 'Sección 3', pag: '55 a 57', antes: ['potencias'],
       meta: 'Saber de qué lado empieza y termina un gráfico sin dibujarlo.',
       esencial: [
         ['El grado es el mayor exponente. Su coeficiente se llama principal.', 'En {5 − 2x^3 + x}: grado 3, principal −2.'],

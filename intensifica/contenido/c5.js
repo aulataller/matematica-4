@@ -69,13 +69,13 @@ const ruffini = (cs, a) => { const b = [cs[0]]; for (let i = 1; i < cs.length; i
 CAPS[5] = conMat({
   num: 5, titulo: 'Polinomios: división, raíces y factorización', corto: 'polinomios', neg: true,
   mapa: [['dividir'], ['resto'], ['raices', 'repetidas'], ['ecuaciones']],
-  fuera: 'Quedan afuera la división por un polinomio de grado 2 (sección 1, página 64) y las pruebas de unicidad y de las raíces fraccionarias (páginas 65 y 69): si entran, estudialas del libro.',
+  fuera: 'Quedan afuera la división por un polinomio de grado 2 (sección 1, página 65) y las pruebas de unicidad y de las raíces fraccionarias (páginas 66 y 69): si entran, estudialas del libro.',
   previo: 'Este capítulo usa <a href="#4/signos">raíces y signo</a> (capítulo 4) y la fórmula resolvente, de Matemática 3.',
   pregunta: '¿qué medidas puede tener una caja si se conoce su volumen?',
 
   temas: [
     {
-      id: 'dividir', t: 'División de polinomios', sec: 'Sección 1', pag: '64 a 66', antes: [],
+      id: 'dividir', t: 'División de polinomios', sec: 'Sección 1', pag: '64 a 67', antes: [],
       meta: 'Dividir por {x − a} y controlar el resultado.',
       esencial: [
         ['Dividendo = divisor · cociente + resto.', 'Igual que con los naturales. El resto es 0 o tiene menor grado que el divisor.'],
@@ -105,7 +105,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'resto', t: 'Teorema del resto y factorización', sec: 'Sección 2', pag: '66 a 68', antes: ['dividir'],
+      id: 'resto', t: 'Teorema del resto y factorización', sec: 'Sección 2', pag: '67 y 68', antes: ['dividir'],
       meta: 'Saber el resto sin dividir y reconocer un factor.',
       esencial: [
         ['El resto de dividir {P} por {x − a} es {P(a)}.', 'Porque en {a} el divisor vale 0 y solo queda el resto.'],

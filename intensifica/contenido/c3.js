@@ -67,13 +67,13 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[3] = conMat({
   num: 3, titulo: 'Logaritmos: propiedades y ecuaciones', corto: 'logaritmos', neg: true,
   mapa: [['definicion'], ['propiedades', 'funcion'], ['exponente', 'adentro'], ['escalas']],
-  fuera: 'Quedan afuera el cálculo aproximado de un logaritmo (sección 3.2, página 40) y las ecuaciones con dos potencias (sección 4.1, página 42): si entran, estudialos del libro.',
+  fuera: 'Quedan afuera el cálculo aproximado de un logaritmo (sección 3.2, página 41) y las ecuaciones con dos potencias (sección 4.1, página 42): si entran, estudialos del libro.',
   previo: 'Este capítulo usa <a href="#2/funcion">la función exponencial</a> (capítulo 2).',
   pregunta: '¿en cuántos años se duplica algo que crece siempre el mismo porcentaje?',
 
   temas: [
     {
-      id: 'definicion', t: 'Definición de logaritmo', sec: 'Sección 1', pag: '35 y 36', antes: [],
+      id: 'definicion', t: 'Definición de logaritmo', sec: 'Sección 1', pag: '36 y 37', antes: [],
       meta: 'Calcular logaritmos y saber entre qué enteros están.',
       esencial: [
         ['Un logaritmo es un exponente.', '{log_2 8 = 3} porque {2^3 = 8}.'],
@@ -110,7 +110,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades de los logaritmos', sec: 'Sección 2', pag: '36 a 38', antes: ['definicion'],
+      id: 'propiedades', t: 'Propiedades de los logaritmos', sec: 'Sección 2', pag: '37 a 39', antes: ['definicion'],
       meta: 'Juntar, separar y cambiar de base.',
       esencial: [
         ['El logaritmo de un producto es una suma.', '{log_a (b · c) = log_a b + log_a c}'],
@@ -142,7 +142,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'funcion', t: 'La función logarítmica', sec: 'Sección 3', pag: '38 a 41', antes: ['definicion'],
+      id: 'funcion', t: 'La función logarítmica', sec: 'Sección 3', pag: '39 a 42', antes: ['definicion'],
       meta: 'Leer dominio, cero y asíntota, también si el gráfico se mueve.',
       esencial: [
         ['Es la inversa de la exponencial.', 'Intercambia entradas y salidas: si {2^3 = 8}, entonces {log_2 8 = 3}.'],
@@ -173,7 +173,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'exponente', t: 'Ecuaciones exponenciales', sec: 'Sección 4.1', pag: '41 y 42', antes: ['propiedades'],
+      id: 'exponente', t: 'Ecuaciones exponenciales', sec: 'Sección 4.1', pag: '42 y 43', antes: ['propiedades'],
       meta: 'Despejar un exponente, con o sin logaritmos.',
       esencial: [
         ['Si los dos miembros son potencias de la misma base, igualá los exponentes.', '{3^{x − 1} = 81 = 3^4}: {x − 1 = 4}.'],
@@ -205,7 +205,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'adentro', t: 'Ecuaciones logarítmicas', sec: 'Sección 4.2', pag: '42 y 43', antes: ['propiedades', 'funcion'],
+      id: 'adentro', t: 'Ecuaciones logarítmicas', sec: 'Sección 4.2', pag: '43 y 44', antes: ['propiedades', 'funcion'],
       meta: 'Resolver y descartar las candidatas que no sirven.',
       esencial: [
         ['Antes de operar, anotá el dominio.', 'Todo lo que está adentro de un logaritmo tiene que ser positivo.'],

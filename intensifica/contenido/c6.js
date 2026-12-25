@@ -132,7 +132,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'reciproca', t: 'El gráfico del recíproco de una función', sec: 'Sección 3', pag: '81 y 82', antes: ['hiperbola'],
+      id: 'reciproca', t: 'El gráfico del recíproco de una función', sec: 'Sección 3', pag: '82 y 83', antes: ['hiperbola'],
       meta: 'Dibujar {[1/g]} mirando el gráfico de {g}.',
       esencial: [
         ['Donde {g} vale 0, {[1/g]} no existe.', 'Si {g} es un polinomio, ahí hay una asíntota vertical.'],
@@ -161,7 +161,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'huecos', t: 'Asíntota o hueco', sec: 'Sección 4', pag: '82 a 85', antes: ['homografica', 'reciproca'],
+      id: 'huecos', t: 'Asíntota o hueco', sec: 'Sección 4', pag: '83 a 86', antes: ['homografica', 'reciproca'],
       meta: 'Decidir qué pasa donde se anula el denominador y qué pasa lejos del 0.',
       esencial: [
         ['Factorizá y simplificá.', 'Se simplifican factores, no términos.'],
@@ -189,7 +189,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones racionales', sec: 'Sección 5', pag: '85 a 87', antes: ['huecos'],
+      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones racionales', sec: 'Sección 5', pag: '86 a 88', antes: ['huecos'],
       meta: 'Resolver con la incógnita en el denominador, sin aceptar soluciones falsas.',
       esencial: [
         ['Anotá primero las entradas prohibidas.', 'Son las que anulan un denominador.'],

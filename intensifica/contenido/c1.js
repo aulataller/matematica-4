@@ -233,7 +233,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'sumgeo', t: 'Suma de una sucesión geométrica', sec: 'Sección 4.2', pag: '14 y 15', antes: ['geometrica'],
+      id: 'sumgeo', t: 'Suma de una sucesión geométrica', sec: 'Sección 4.2', pag: '14 a 16', antes: ['geometrica'],
       meta: 'Sumar términos que se multiplican siempre por lo mismo.',
       esencial: [
         ['Multiplicá toda la suma por la razón y restá.', 'Casi todos los términos se repiten y se anulan.'],
