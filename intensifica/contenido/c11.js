@@ -69,13 +69,13 @@ const fila = (t, y = 22) => [...t].map((c, i) => c === '*' ? C(20 + i * 26, y, 7
 CAPS[11] = conMat({
   num: 11, titulo: 'Combinatoria: conteo con repetición', corto: 'combinatoria',
   mapa: [['listas'], ['almenos', 'subconjuntos', 'barras'], ['minimos'], ['elegir']],
-  fuera: 'Quedan afuera las regiones del círculo (sección 4.1, página 146): si entran, estudialas del libro.',
+  fuera: 'Quedan afuera las regiones del círculo (sección 4.1, página 151): si entran, estudialas del libro.',
   previo: 'Este capítulo usa el principio multiplicativo y el número combinatorio, de Matemática 2 y 3.',
   pregunta: '¿cuántas docenas distintas de facturas se pueden armar?',
 
   temas: [
     {
-      id: 'listas', t: 'Variaciones con repetición', sec: 'Sección 1', pag: '140', antes: [],
+      id: 'listas', t: 'Variaciones con repetición', sec: 'Sección 1', pag: '145', antes: [],
       meta: 'Decidir qué va en la base y qué en el exponente.',
       esencial: [
         ['Una lista tiene lugares. Cada lugar se llena con una opción.', 'Si las opciones se pueden repetir, son variaciones con repetición.'],
@@ -103,7 +103,7 @@ CAPS[11] = conMat({
       ]
     },
     {
-      id: 'almenos', t: 'Conteo por el complemento', sec: 'Sección 1.1', pag: '141', antes: ['listas'],
+      id: 'almenos', t: 'Conteo por el complemento', sec: 'Sección 1.1', pag: '146', antes: ['listas'],
       meta: 'Contar lo que no sirve y restar.',
       esencial: [
         ['"Al menos uno" quiere decir uno o más.', ''],
@@ -131,7 +131,7 @@ CAPS[11] = conMat({
       ]
     },
     {
-      id: 'subconjuntos', t: 'Va o no va', sec: 'Sección 1.2', pag: '141 y 142', antes: ['listas'],
+      id: 'subconjuntos', t: 'Va o no va', sec: 'Sección 1.2', pag: '146 y 147', antes: ['listas'],
       meta: 'Contar todos los subconjuntos.',
       esencial: [
         ['Cada elemento es una pregunta con dos respuestas: va o no va.', ''],
@@ -159,7 +159,7 @@ CAPS[11] = conMat({
       ]
     },
     {
-      id: 'barras', t: 'Puntos y barras', sec: 'Sección 2', pag: '143 y 144', antes: ['listas'],
+      id: 'barras', t: 'Puntos y barras', sec: 'Sección 2', pag: '148 y 149', antes: ['listas'],
       meta: 'Contar grupos cuando se puede repetir y no importa el orden.',
       esencial: [
         ['Lo que distingue un grupo de otro es cuántos hay de cada tipo.', ''],
@@ -188,7 +188,7 @@ CAPS[11] = conMat({
       ]
     },
     {
-      id: 'minimos', t: 'Repartos con un mínimo', sec: 'Sección 3', pag: '144 y 145', antes: ['barras'],
+      id: 'minimos', t: 'Repartos con un mínimo', sec: 'Sección 3', pag: '149 y 150', antes: ['barras'],
       meta: 'Contar soluciones enteras, con mínimos y sin ellos.',
       esencial: [
         ['{x + y + z = 7} con enteros mayores o iguales que 0 es un reparto.', '7 puntos en 3 zonas: 2 barras.'],
@@ -216,7 +216,7 @@ CAPS[11] = conMat({
       ]
     },
     {
-      id: 'elegir', t: 'Elección del método de conteo', sec: 'Sección 4', pag: '145 y 146', antes: ['minimos'],
+      id: 'elegir', t: 'Elección del método de conteo', sec: 'Sección 4', pag: '150 y 151', antes: ['minimos'],
       meta: 'Decidir qué cuenta corresponde a cada situación.',
       esencial: [
         ['Escribí dos resultados posibles antes de contar.', ''],

@@ -67,13 +67,13 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[9] = conMat({
   num: 9, titulo: 'Lugares geométricos: circunferencia y parábola', corto: 'lugares geométricos', neg: true,
   mapa: [['mediatriz'], ['circunferencia', 'parabola'], ['foco'], ['zonas']],
-  fuera: 'Queda afuera la prueba de que todas las parábolas tienen la misma forma (sección 3.1, página 122): si entra, estudiala del libro.',
+  fuera: 'Queda afuera la prueba de que todas las parábolas tienen la misma forma (sección 3.1, página 126): si entra, estudiala del libro.',
   previo: 'Este capítulo usa la distancia entre dos puntos, de Matemática 3, y la mediatriz, de Matemática 2.',
   pregunta: '¿qué forma tiene la ciclovía?',
 
   temas: [
     {
-      id: 'mediatriz', t: 'A igual distancia de dos puntos', sec: 'Sección 1', pag: '115 y 116', antes: [],
+      id: 'mediatriz', t: 'A igual distancia de dos puntos', sec: 'Sección 1', pag: '119 y 120', antes: [],
       meta: 'Pasar de una condición con distancias a una ecuación.',
       esencial: [
         ['Un lugar geométrico es el conjunto de todos los puntos que cumplen una condición, y solo ellos.', ''],
@@ -102,7 +102,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'circunferencia', t: 'Ecuación de la circunferencia', sec: 'Sección 2', pag: '116 a 119', antes: ['mediatriz'],
+      id: 'circunferencia', t: 'Ecuación de la circunferencia', sec: 'Sección 2', pag: '120 a 123', antes: ['mediatriz'],
       meta: 'Escribir y leer la ecuación de una circunferencia.',
       esencial: [
         ['Son los puntos que están a distancia {r} del centro.', ''],
@@ -130,7 +130,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'parabola', t: 'La parábola: foco y directriz', sec: 'Sección 3', pag: '119 a 121', antes: ['mediatriz'],
+      id: 'parabola', t: 'La parábola: foco y directriz', sec: 'Sección 3', pag: '123 a 125', antes: ['mediatriz'],
       meta: 'Encontrar la ecuación con el foco y la directriz.',
       esencial: [
         ['Es el conjunto de puntos a igual distancia de un punto y de una recta.', 'El punto es el foco. La recta es la directriz.'],
@@ -160,7 +160,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'foco', t: 'El foco de una cuadrática', sec: 'Secciones 3 y 4', pag: '120 a 124', antes: ['parabola'],
+      id: 'foco', t: 'El foco de una cuadrática', sec: 'Secciones 3 y 4', pag: '124 a 128', antes: ['parabola'],
       meta: 'Encontrar el foco con la fórmula y saber para qué sirve en una antena.',
       esencial: [
         ['En {y = ax^2}, el foco es {(0; [1/4a])}.', 'La directriz es {y = −[1/4a]}.'],
@@ -188,7 +188,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'zonas', t: 'Intersección de lugares geométricos', sec: 'Sección 5', pag: '124 y 125', antes: ['foco'],
+      id: 'zonas', t: 'Intersección de lugares geométricos', sec: 'Sección 5', pag: '128 a 130', antes: ['foco'],
       meta: 'Dibujar la zona que cumple varias condiciones a la vez.',
       esencial: [
         ['Escribí cada condición con coordenadas.', '"A no más de 4 de (0; 0)": {x^2 + y^2 ≤ 16}.'],
