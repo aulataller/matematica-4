@@ -193,7 +193,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'sumarit', t: 'Suma de una sucesión aritmética', sec: 'Sección 4.1', pag: '12 y 13', antes: ['aritmetica'],
+      id: 'sumarit', t: 'Suma de una sucesión aritmética', sec: 'Sección 4.1', pag: '13 y 14', antes: ['aritmetica'],
       meta: 'Sumar muchos términos sin sumarlos de a uno.',
       esencial: [
         ['El primero más el último da lo mismo que el segundo más el anteúltimo.', 'Al avanzar, uno sube {d} y el otro baja {d}.'],
