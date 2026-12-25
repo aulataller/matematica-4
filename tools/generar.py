@@ -59,7 +59,7 @@ def pagina(titulo, cuerpo, nivel):
 <body>
 <main>
 {cuerpo}
-<footer><a href="{pre}">Todos los reels de {LIBRO}</a> · Aula Taller</footer>
+<footer><a href="{pre}">Todos los reels de {LIBRO}</a> · Ediciones del Aula Taller</footer>
 </main>
 </body>
 </html>
@@ -103,9 +103,9 @@ for r in datos["reels"]:
     items.append(f'<li><a href="r/{slug}/">{t}<span>{html.escape(ref(r))} · {html.escape(r["tema"])}</span></a></li>')
 
 lista = "<ul>\n" + "\n".join(items) + "\n</ul>" if items else '<p class="tema">Los videos de este libro están en preparación.</p>'
-indice = f"""<p class="libro">Aula Taller</p>
+indice = f"""<p class="libro">Ediciones del Aula Taller</p>
 <h1>Reels de {LIBRO}</h1>
 {lista}"""
 (RAIZ / "index.html").write_text(pagina("Reels", indice, 0).replace(
-    f'<footer><a href="">Todos los reels de {LIBRO}</a> · Aula Taller</footer>', ""), encoding="utf-8")
+    f'<footer><a href="">Todos los reels de {LIBRO}</a> · Ediciones del Aula Taller</footer>', ""), encoding="utf-8")
 print(f"{len(items)} reels generados")
