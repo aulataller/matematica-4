@@ -67,13 +67,13 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[4] = conMat({
   num: 4, titulo: 'Funciones polinómicas: gráfico, raíces y signo', corto: 'funciones polinómicas', neg: true,
   mapa: [['potencias'], ['cubica', 'lejos'], ['signos'], ['aproximar']],
-  fuera: 'Queda afuera la prueba de que el volumen de la caja de alambre no pasa de 64 cm³ (sección 5.1, página 56): si entra, estudiala del libro.',
+  fuera: 'Queda afuera la prueba de que el volumen de la caja de alambre no pasa de 64 cm³ (sección 5.1, página 58): si entra, estudiala del libro.',
   previo: 'Este capítulo usa trasladar gráficos y la función cuadrática, de Matemática 3.',
   pregunta: '¿cómo se corta una hoja para armar la caja más grande?',
 
   temas: [
     {
-      id: 'potencias', t: 'Funciones pares e impares', sec: 'Sección 1', pag: '46 y 47', antes: [],
+      id: 'potencias', t: 'Funciones pares e impares', sec: 'Sección 1', pag: '49 y 50', antes: [],
       meta: 'Saber qué le pasa a la salida cuando la entrada cambia de signo.',
       esencial: [
         ['Con exponente par, los opuestos dan lo mismo.', '{(−2)^4 = 16} y {2^4 = 16}.'],
@@ -106,7 +106,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'cubica', t: 'La función cúbica y sus traslaciones', sec: 'Sección 2', pag: '47 a 50', antes: ['potencias'],
+      id: 'cubica', t: 'La función cúbica y sus traslaciones', sec: 'Sección 2', pag: '50 a 52', antes: ['potencias'],
       meta: 'Leer el centro y el crecimiento, y despejar con raíz cúbica.',
       esencial: [
         ['{x^3} crece siempre.', 'El número mayor tiene el cubo mayor, también entre negativos.'],
@@ -138,7 +138,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'lejos', t: 'Grado y qué pasa lejos', sec: 'Sección 3', pag: '50 a 52', antes: ['potencias'],
+      id: 'lejos', t: 'Grado y qué pasa lejos', sec: 'Sección 3', pag: '52 a 54', antes: ['potencias'],
       meta: 'Saber de qué lado empieza y termina un gráfico sin dibujarlo.',
       esencial: [
         ['El grado es el mayor exponente. Su coeficiente se llama principal.', 'En {5 − 2x^3 + x}: grado 3, principal −2.'],
@@ -168,7 +168,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'signos', t: 'Raíces, signo y fórmula', sec: 'Sección 4', pag: '52 a 54', antes: ['cubica', 'lejos'],
+      id: 'signos', t: 'Raíces, signo y fórmula', sec: 'Sección 4', pag: '54 a 56', antes: ['cubica', 'lejos'],
       meta: 'Dibujar un boceto con los factores y encontrar la fórmula con las raíces.',
       esencial: [
         ['Cada factor {x − r} da una raíz {r}.', 'Un producto es 0 solo si algún factor es 0.'],
@@ -200,7 +200,7 @@ CAPS[4] = conMat({
       ]
     },
     {
-      id: 'aproximar', t: 'Aproximación de raíces y de máximos', sec: 'Sección 5', pag: '54 a 57', antes: ['signos'],
+      id: 'aproximar', t: 'Aproximación de raíces y de máximos', sec: 'Sección 5', pag: '56 a 59', antes: ['signos'],
       meta: 'Encerrar una raíz o un máximo con una tabla que se afina.',
       esencial: [
         ['Si cambia de signo entre dos entradas, en el medio hay una raíz.', 'Vale porque el gráfico no tiene saltos.'],
