@@ -70,7 +70,7 @@ const sit = [['Tirar un dado 6 veces y contar los números pares'], ['Sacar 4 bo
 const orden3 = c => c === 0 ? [0, 1, 2] : c === 1 ? [1, 0, 2] : [1, 2, 0], mezcla3 = c => orden3(c).map(i => sit[i][0]), porque3 = (c, z) => sit[orden3(c)[z]][1];
 CAPS[12] = conMat({
   num: 12, titulo: 'Probabilidad total y pruebas repetidas', corto: 'probabilidad total y pruebas repetidas',
-  mapa: [['total', 'exactos'], ['vuelta', 'almenos'], ['azar']],
+  mapa: [['total', 'exactos'], ['vuelta', 'almenos'], ['azar', 'esperanza']],
   fuera: 'Queda afuera el problema de los cumpleaños (sección 4, página 158): si entra, estudialo del libro.',
   previo: 'Este capítulo usa árboles y probabilidad condicional, de Matemática 3, y <a href="#3">logaritmos</a> (capítulo 3).',
   pregunta: '¿se puede aprobar un examen contestando al azar?',
@@ -218,6 +218,34 @@ CAPS[12] = conMat({
           q: `Un resultado tiene probabilidad ${n(pr)} por azar. Si ${n(N)} personas hacen la prueba contestando al azar, ¿cuántas esperarías que lo logren?`, r: red(pr * N, 4), pistas: [`De cada 100 lo logran ${n(red(100 * pr))}.`, `{${n(pr)} · ${N}}.`], err: errs(red(pr * N, 4), [red(100 * pr, 4), 'Eso es de cada 100.'], [0, 'Es raro para una persona, pero son muchas.']), por: `{${n(pr)} · ${N} = ${n(red(pr * N, 4))}}: con tanta gente no sorprende.` }) },
         { tipo: 'txt', q: '¿Por qué, si alguien acertó 7 de 8, se suma también la probabilidad de acertar 8?', modelo: 'Porque acertar 8 nos habría sorprendido todavía más. La pregunta es qué tan seguido el azar da un resultado que sorprenda al menos tanto como el que vimos.', mirar: ['Habla de resultados más extremos.'] }
       ]
+    },
+    {
+      id: 'esperanza', t: 'Valor esperado de un juego', sec: 'Sección 5', pag: '159 y 160', antes: ['almenos'], neg: true,
+      meta: 'Calcular cuánto se gana o se pierde en promedio y decidir si un juego conviene.',
+      esencial: [
+        ['El valor esperado es el promedio al que se acerca un resultado cuando se repite muchas veces.', 'También se llama esperanza.'],
+        ['Multiplicá cada valor por su probabilidad y sumá.', 'Las probabilidades tienen que sumar 1.'],
+        ['Para saber si conviene, restá lo que cuesta jugar.', 'Negativo: a la larga se pierde.'],
+        ['No es lo que sale en una jugada.', 'Puede ser un número que nunca sale.']
+      ],
+      fig: () => { let s = ''; [5, 1, 1, 1, 0, 0, 0, 0, 0, 0].forEach((v, i) => s += C(26 + i * 32, 26, 14, v === 5 ? 'g' : v ? 'cl' : 'b') + T(26 + i * 32, 31, v || 0, 'f')); return svg(340, 66, s + T(170, 60, 'lo que paga cada bolita, en miles de pesos'), 'Diez bolitas: una paga 5, tres pagan 1 y seis pagan 0'); },
+      ejemplo: {
+        t: 'De 10 bolitas, 1 paga $5.000, 3 pagan $1.000 y 6 no pagan. Jugar cuesta $1.000. ¿Conviene?',
+        pasos: [['0,1; 0,3 y 0,6', 'Las probabilidades. Suman 1.'], ['{5.000 · 0,1 + 1.000 · 0,3}', 'Cada premio por su probabilidad. Los de 0 no suman.'], ['{500 + 300 = 800}', 'Se cobran $800 por jugada, en promedio.'], ['{800 − 1.000 = −200}', 'A la larga se pierden $200 por jugada.']]
+      },
+      cuidado: 'No promedies los premios sin mirar cuántas veces sale cada uno. {[5.000 + 1.000 + 0/3] = 2.000} no sirve: el premio grande sale poco.',
+      videos: [['conviene-jugar', '¿Conviene jugar?']],
+      ej: [
+        { tipo: 'num', ini: [2, 3, 4000, 1000], rnd: () => { let l; do l = [azar(1, 3), azar(2, 4), azar(3, 9) * 1000, azar(1, 2) * 1000]; while (l[0] === 1 && l[1] === 3 && l[2] === 5000); return l; }, make: (a, b, A_, B_) => { const r = (a * A_ + b * B_) / 10; return {
+          q: `De 10 tarjetas, ${a} ${a > 1 ? 'dan' : 'da'} $${n(A_)}, ${b} dan $${n(B_)} y el resto, nada. Se saca una al azar. ¿Cuál es el valor esperado?`, r, u: 'pesos', pistas: ['¿Qué probabilidad tiene cada premio?', `{${n(A_)} · ${n(a / 10)} + ${n(B_)} · ${n(b / 10)}}.`], err: errs(r, [A_ + B_, 'Cada premio se multiplica por su probabilidad.'], [a * A_ + b * B_, 'Eso se cobra con las 10 tarjetas juntas. Falta dividir por 10.']), por: `{${n(A_ * a / 10)} + ${n(B_ * b / 10)} = ${n(r)}}.` }; } },
+        { tipo: 'num', ini: [500, 100000, 300], rnd: () => { let l; do l = [elegir(50, 200, 250, 500), azar(4, 12) * 10000, azar(2, 9) * 100]; while (l[1] / l[0] === l[2]); return l; }, make: (N_, P_, c) => { const r = P_ / N_ - c; return {
+          q: `Una rifa tiene ${N_} números a $${n(c)} cada uno y un solo premio de $${n(P_)}. ¿Cuánto gana en promedio quien compra un número? Si pierde, poné el signo menos.`, r, u: 'pesos', pistas: ['¿Cuánto cobra en promedio?', `{[${n(P_)}/${N_}] = ${n(P_ / N_)}}. Restale el precio.`], err: errs(r, [P_ / N_, 'Eso es lo que cobra. Falta restar lo que pagó.'], [P_ - c, 'Eso gana si sale su número. Falta promediar con las otras veces.']), por: `{${n(P_ / N_)} − ${n(c)} = ${n(r)}}.` }; } },
+        { tipo: 'num', ini: [0.2, 6000], rnd: () => { let l; do l = [elegir(.1, .2, .25, .4, .5), azar(2, 12) * 1000]; while (l[0] * l[1] % 100); return l; }, make: (q, A_) => ({
+          q: `En un juego se cobran $${n(A_)} con probabilidad ${n(q)} y nada en los otros casos. ¿Cuánto tendría que costar para que fuera justo?`, r: q * A_, u: 'pesos', pistas: ['Justo quiere decir que en promedio no se gana ni se pierde.', 'El precio justo es el valor esperado de lo que se cobra.'], err: errs(q * A_, [A_, 'Eso se cobra solo cuando se gana.'], [A_ / 2, 'Usá la probabilidad: no siempre es la mitad de las veces.']), por: `{${n(A_)} · ${n(q)} = ${n(q * A_)}}.` }) },
+        { tipo: 'op', ini: [-150], rnd: () => [elegir(-300, -200, -150, -80, 0, 50, 120, 250)], make: v => { const ok = v < 0 ? 2 : v ? 0 : 1; return {
+          q: `La ganancia esperada de un juego es {${n(v)}} pesos por jugada. ¿Qué quiere decir?`, ok, ops: ['A la larga se gana', 'A la larga queda parejo', 'A la larga se pierde'], pistas: ['Es un promedio de muchas jugadas.', '¿Qué signo tiene?'], err: [0, 1, 2].filter(i => i !== ok).map(i => [i, `El promedio es ${v < 0 ? 'negativo: se pierde' : v ? 'positivo: se gana' : '0: no se gana ni se pierde'}.`]), por: v ? `En 1.000 jugadas es de esperar ${v < 0 ? 'perder' : 'ganar'} cerca de $${n(Math.abs(v) * 1000)}.` : 'Es un juego justo.' }; } },
+        { tipo: 'txt', q: 'Un juego tiene ganancia esperada de −$100. Una persona jugó una vez y ganó $3.000. ¿Eso contradice la cuenta?', modelo: 'No. El valor esperado es un promedio de muchas jugadas, no lo que sale en una. En una sola se puede ganar. Si juega cientos de veces, lo esperable es que pierda cerca de $100 por jugada.', mirar: ['Distingue una jugada del promedio.', 'Dice qué pasa con muchas repeticiones.'] }
+      ]
     }
   ],
 
@@ -231,7 +259,9 @@ CAPS[12] = conMat({
     { t: 'almenos', q: 'Una lámpara falla con probabilidad 0,1. De dos independientes, ¿qué probabilidad hay de que falle al menos una?', ok: 1, ops: ['0,2', '0,19', '0,01'], err: { 0: 'No se suman: pueden fallar las dos.', 2: 'Esa es la de que fallen las dos.' } },
     { t: 'almenos', q: 'Se repite muchas veces una prueba con probabilidad 0,3. ¿La de tener al menos un éxito llega a 1?', ok: 0, ops: ['Se acerca, pero no llega', 'Sí, a la cuarta', 'Sí, a la décima'], err: { 1: 'Las probabilidades no se suman.', 2: 'Siempre queda alguna probabilidad de no lograrlo.' } },
     { t: 'azar', q: 'Alguien acierta 9 de 10. ¿Qué probabilidad se calcula para decidir si pudo ser azar?', ok: 2, ops: ['La de acertar exactamente 9', 'La de acertar 9 o menos', 'La de acertar 9 o más'], err: { 0: 'También cuentan los resultados más extremos.', 1: 'Esos no sorprenden tanto como el que pasó.' } },
-    { t: 'azar', q: 'Un resultado tiene probabilidad 0,001 por azar. ¿Qué se puede decir?', ok: 1, ops: ['Que no fue azar', 'Que por azar sería muy raro', 'Que fue azar'], err: { 0: 'Raro no es imposible.', 2: 'Es posible, pero no se puede asegurar.' } }
+    { t: 'azar', q: 'Un resultado tiene probabilidad 0,001 por azar. ¿Qué se puede decir?', ok: 1, ops: ['Que no fue azar', 'Que por azar sería muy raro', 'Que fue azar'], err: { 0: 'Raro no es imposible.', 2: 'Es posible, pero no se puede asegurar.' } },
+    { t: 'esperanza', q: 'Se cobran $1.000 con probabilidad 0,3 y nada en los otros casos. ¿Cuál es el valor esperado?', ok: 1, ops: ['$1.000', '$300', '$500'], err: { 0: 'Eso se cobra solo 3 de cada 10 veces.', 2: 'Las dos posibilidades no tienen la misma probabilidad.' } },
+    { t: 'esperanza', q: 'El valor esperado de un juego es de $700. ¿Qué quiere decir?', ok: 0, ops: ['Que en muchas jugadas se cobran cerca de $700 por jugada', 'Que en cada jugada se cobran $700', 'Que lo más probable es cobrar $700'], err: { 1: 'Es un promedio. En una jugada puede salir otra cosa.', 2: 'Puede ser que nunca se cobre justo $700.' } }
   ],
 
   examen: [
@@ -265,7 +295,11 @@ CAPS[12].resumen = resumenM4({
   ],
   azar: [
     ['Qué tan raro sería', 'Suponés que fue azar y calculás la probabilidad de un resultado así o más extremo.', '5 o más de 6 con una moneda: {[6 + 1/64]} ≈ 0,11. No es raro.', '', 'Si es muy chica, el azar cuesta de creer, pero no es imposible.']
+  ],
+  esperanza: [
+    ['Valor esperado', 'Cada valor por su probabilidad, y se suma. Es el promedio a la larga.', '$5.000 con 0,1 y $1.000 con 0,3: {500 + 300 = 800}.', '', 'No es lo que sale en una jugada.'],
+    ['¿Conviene jugar?', 'Restá lo que cuesta. Si da negativo, a la larga se pierde.', 'Cobrar $800 y pagar $1.000: {800 − 1.000 = −200} por jugada.', '', 'Si da 0, el juego es justo.']
   ]
 });
-CAPS[12].figs = { total: 0, vuelta: 0, exactos: 0, azar: 0 };
+CAPS[12].figs = { total: 0, vuelta: 0, exactos: 0, azar: 0, esperanza: 0 };
 }

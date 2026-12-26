@@ -66,7 +66,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 }
 CAPS[6] = conMat({
   num: 6, titulo: 'Funciones racionales: asíntotas y ecuaciones', corto: 'funciones racionales', neg: true,
-  mapa: [['hiperbola'], ['homografica', 'reciproca'], ['huecos'], ['ecuaciones']],
+  mapa: [['hiperbola'], ['homografica', 'reciproca'], ['huecos'], ['ecuaciones', 'completo']],
   fuera: 'Queda afuera la condición general para que un cociente de dos lineales sea una hipérbola (sección 2, página 80): si entra, estudiala del libro.',
   previo: 'Este capítulo usa <a href="#5/dividir">dividir</a> y <a href="#5/raices">factorizar polinomios</a> (capítulo 5).',
   pregunta: '¿se puede llegar al 0 % agregando agua?',
@@ -215,6 +215,35 @@ CAPS[6] = conMat({
           q: `¿Cuál es la solución de {[x − ${z}/x − ${h}] ≤ 0}?`, ok: 2, ops: [`[${h}; ${z}]`, `{x ≤ ${z}}`, `(${h}; ${z}]`], pistas: [`¿Dónde tienen signos distintos {x − ${z}} y {x − ${h}}?`, '¿Qué extremo anula el denominador?'], err: [[0, `En ${h} la fracción no existe.`], [1, `Antes de ${h} los dos son negativos: el cociente es positivo.`]], por: `Entre ${h} y ${z} los signos son distintos. En ${z} vale 0.` }) },
         { tipo: 'txt', q: '¿Por qué hay que revisar las candidatas cuando la incógnita está en el denominador?', modelo: 'Porque al multiplicar por el denominador se puede estar multiplicando por 0. Con esa entrada la ecuación nueva se cumple, pero la original no existe. Esa candidata no es solución.', mirar: ['Habla de multiplicar por 0.', 'Dice que en la original no existe.'] }
       ]
+    },
+    {
+      id: 'completo', t: 'Dibujar una función racional', sec: 'Subsección 4.2', pag: '85', antes: ['huecos'],
+      meta: 'Reunir dominio, huecos, asíntotas, cortes y signo en un solo gráfico.',
+      esencial: [
+        ['Factorizá arriba y abajo.', 'Los ceros del denominador original quedan fuera del dominio.'],
+        ['Simplificá: lo que se va deja un hueco.', 'Su altura se calcula en la fórmula simplificada.'],
+        ['Lo que sigue anulando el denominador da una asíntota vertical.', ''],
+        ['Lejos del 0, compará los términos principales.', 'Si los grados son iguales, la asíntota es el cociente.'],
+        ['El signo cambia en los ceros y en las asíntotas verticales de multiplicidad impar.', 'En un hueco no cambia. Eso dice de qué lado va cada rama.']
+      ],
+      fig: () => graf({ x: [-6, 10, 2], y: [-6, 8, 2], fun: [[t => (t + 2) / (t - 3), 'gr', -6, 2.98], [t => (t + 2) / (t - 3), 'gr', 3.02, 10]], asin: { v: [3], h: [1] }, pts: [[1, -1.5, 'hueco', 8, 2, 1], [-2, 0, '−2', -6, -8]], alto: 220, rot: 'Una curva de dos ramas con asíntotas x = 3 e y = 1, un cero en −2 y un hueco en 1, a la altura −1,5' }),
+      ejemplo: {
+        t: 'Dibujar {f(x) = [x^2 + x − 2/x^2 − 4x + 3]}',
+        pasos: [['{[(x − 1)(x + 2)/(x − 1)(x − 3)]}', 'Factorizamos. Dominio: los reales, salvo 1 y 3.'], ['{[x + 2/x − 3]}, con {x ≠ 1}', 'Se va {x − 1}: hueco en 1, a la altura {−[3/2] = −1,5}.'], ['{x = 3}', 'Asíntota vertical: el denominador sigue anulándose.'], ['{y = 1}', 'Grados iguales: {[x^2/x^2] = 1}.'], ['(−2; 0) y (0; {−[2/3]})', 'Los cortes con los ejes.'], ['+, −, +', 'Positiva antes de −2, negativa hasta 3 y positiva después.']]
+      },
+      cuidado: 'El hueco no está sobre el eje: calculá su altura con la fórmula simplificada.',
+      videos: [['hueco-y-dos-asintotas', 'Dos ceros, dos destinos']],
+      ej: [
+        { tipo: 'num', ini: [2, 5, 4], rnd: () => { let a, b, c; do { a = azar(-4, 5); b = azar(1, 6); c = azar(1, 7); } while (!a || a + b === 0 || a === c || (a + b) % (a - c) || a === -b || b === -c); return [a, b, c]; }, make: (a, b, c) => { const r = (a + b) / (a - c); return {
+          q: `{f(x) = [${fac(a)}(x + ${b})/${fac(a)}(x − ${c})]} tiene un hueco en {x = ${n(a)}}. ¿A qué altura está?`, r, pistas: ['Simplificá el factor que se repite.', `Reemplazá {x} por ${n(a)} en {[x + ${b}/x − ${c}]}.`], err: errs(r, [0, 'La fórmula original no existe ahí. Usá la simplificada.'], [a, 'Esa es la entrada del hueco.'], [-r, 'Revisá los signos.']), por: `{[${n(a + b)}/${n(a - c)}] = ${n(r)}}.` }; } },
+        { tipo: 'num', ini: [3, 6, 2, 8], rnd: () => { let k, a, c; do { k = azar(2, 5); a = azar(1, 6); c = azar(1, 7); } while (a === c); return [k, a, c, 0]; }, make: (k, a, c) => ({
+          q: `¿Cuáles son las asíntotas {x = h} e {y = v} de {[${k}x + ${k * a}/x − ${c}]}?`, r: [c, k], rot: ['{h}', '{v}'], pistas: ['La vertical está donde el denominador vale 0.', `Lejos del 0 queda {[${k}x/x]}.`], err: [[[-c, k], 'Revisá el signo: ¿con qué número se anula el denominador?'], [[k, c], 'Están cambiadas.']].filter(z => z[0].join() !== [c, k].join()), por: `El denominador se anula en ${c}. El cociente de los principales es ${k}.` }) },
+        { tipo: 'num', ini: [4, 2], rnd: () => { let a, c; do { a = azar(-8, 8); c = azar(1, 8); } while (!a || a % c || a === c || (a === -2 && c === 3)); return [a, c]; }, make: (a, c) => ({
+          q: `¿Dónde corta a los ejes {[${fac(a).slice(1, -1)}/x + ${c}]}? Escribí la {x} del corte horizontal y la {y} del vertical.`, r: [a, -a / c], rot: ['{x}', '{y}'], pistas: ['La fracción vale 0 si el numerador vale 0.', `En {x = 0} queda {[${n(-a)}/${c}]}.`], err: [[[-c, -a / c], 'Ahí se anula el denominador: es la asíntota.'], [[a, a / c], 'Revisá el signo del segundo.']], por: `El numerador se anula en ${n(a)}. En 0 vale ${n(-a / c)}.` }) },
+        { tipo: 'op', ini: [2, 5, 3], rnd: () => { const a = azar(1, 4), c = a + azar(2, 5); return [a, c, elegir(a - azar(1, 5), a + azar(1, c - a - 1), c + azar(1, 5))]; }, make: (a, c, v) => { const ok = (v - a) * (v - c) > 0 ? 0 : 1; return {
+          q: `¿Qué signo tiene {[x − ${a}/x − ${c}]} en {x = ${n(v)}}?`, ok, ops: ['Positivo', 'Negativo', 'Vale 0'], pistas: ['Mirá el signo de arriba y el de abajo.', `Arriba, {${n(v)} − ${a}}. Abajo, {${n(v)} − ${c}}.`], err: [[1 - ok, `Arriba da ${n(v - a)} y abajo, ${n(v - c)}.`], [2, `Vale 0 solo en ${a}.`]], por: `Arriba ${n(v - a)} y abajo ${n(v - c)}: el cociente es ${ok ? 'negativo' : 'positivo'}.` }; } },
+        { tipo: 'txt', q: '{[x^2 − 25/x − 5]} y {x + 5} dan lo mismo en casi todos los números. ¿Los gráficos son iguales?', modelo: 'Casi. Los dos son la recta y = x + 5, pero la primera no existe en 5: su gráfico tiene un hueco en (5; 10). La segunda pasa por ese punto.', mirar: ['Nombra el hueco y su lugar.', 'Dice que el dominio es distinto.'] }
+      ]
     }
   ],
 
@@ -228,7 +257,9 @@ CAPS[6] = conMat({
     { t: 'huecos', q: '¿Qué hay en {x = 2} en {[x^2 − 4/x − 2]}?', ok: 1, ops: ['Una asíntota vertical', 'Un hueco', 'Un corte con el eje'], err: { 0: 'El factor {x − 2} se simplifica.', 2: 'En 2 no existe.' } },
     { t: 'huecos', q: '¿A qué se acerca {[5x + 1/x^2 + 3]} lejos del 0?', ok: 2, ops: ['5', '{[1/3]}', '0'], err: { 0: 'Los grados son distintos: abajo es mayor.', 1: 'Ese es el valor en 0.' } },
     { t: 'ecuaciones', q: 'Resolviendo {[x^2 − 25/x − 5] = 10} se llega a {x = 5}. ¿Es solución?', ok: 0, ops: ['No, anula el denominador', 'Sí', 'Sí, y también −5'], err: { 1: 'Con 5, el denominador vale 0.', 2: 'Con −5 da 0, no 10.' } },
-    { t: 'ecuaciones', q: '¿Cuál es la solución de {[4/x] > 1}?', ok: 1, ops: ['{x < 4}', '{0 < x < 4}', '{x > 4}'], err: { 0: 'Con −1 la fracción es negativa.', 2: 'Con 8 da {[1/2]}.' } }
+    { t: 'ecuaciones', q: '¿Cuál es la solución de {[4/x] > 1}?', ok: 1, ops: ['{x < 4}', '{0 < x < 4}', '{x > 4}'], err: { 0: 'Con −1 la fracción es negativa.', 2: 'Con 8 da {[1/2]}.' } },
+    { t: 'completo', q: '{[(x − 2)(x + 4)/(x − 2)(x − 6)]}: ¿qué hay en 2 y qué hay en 6?', ok: 2, ops: ['Dos asíntotas verticales', 'Dos huecos', 'Un hueco y una asíntota vertical'], err: { 0: 'El factor {x − 2} se simplifica: en 2 no hay asíntota.', 1: 'En 6 el denominador se sigue anulando después de simplificar.' } },
+    { t: 'completo', q: 'El gráfico de una función racional pasa de una rama a la otra en una asíntota vertical simple. ¿Qué pasa con el signo?', ok: 0, ops: ['Cambia', 'Queda igual', 'Vale 0'], err: { 1: 'El factor del denominador cambia de signo al pasar por ahí.', 2: 'En la asíntota la función no existe.' } }
   ],
 
   examen: [
@@ -267,7 +298,11 @@ CAPS[6].resumen = {
   ecuaciones: [
     ['Soluciones que no sirven', 'Anotás qué entradas anulan un denominador. Si al final te da una de esas, no es solución.', '{[x^2 − 25/x − 5] = 10} da {x = 5}, pero ahí el denominador es 0.', '', ''],
     ['Inecuaciones con fracciones', 'Pasás todo a un miembro, armás una sola fracción y mirás los signos.', '{[4/x] > 1}: {[4 − x/x] > 0}, entre 0 y 4.', '', 'No multipliques por {x}: puede ser negativo.']
+  ],
+  completo: [
+    ['Todo en un gráfico', 'Factorizá, simplificá y anotá: huecos, asíntotas, cortes y signo.', '{[x^2 + x − 2/x^2 − 4x + 3]}: hueco en 1, asíntotas {x = 3} e {y = 1}, cero en −2.', '', 'El signo cambia en el cero y en la asíntota, no en el hueco.']
   ]
 };
-CAPS[6].figs = { hiperbola: 0, reciproca: 0, huecos: 0 };
+CAPS[6].figs = { hiperbola: 0, reciproca: 0, huecos: 0, completo: 0 };
 }
+mover(6, 'homografica', 'asintotas', 'Correr las asíntotas');

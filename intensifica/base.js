@@ -132,3 +132,9 @@ function ang(x, y, d1, d2, r, t = '', dr = 13) {
   return `<path class="nada" d="M${u}A${r} ${r} 0 ${d2 - d1 > 180 ? 1 : 0} 0 ${v}"/>` + (t ? T(w[0], w[1] + 5, t) : '');
 }
 const recto = (x, y, k = 9, sx = 1, sy = -1) => `<path class="nada" d="M${x + sx * k} ${y}V${y + sy * k}H${x}"/>`;
+
+// Botón a una actividad de /g/ debajo de la figura del tema (en el resumen va solo la figura)
+const mover = (cap, tema, slug, texto) => {
+  const t = CAPS[cap].temas.find(t => t.id === tema), fig = t.fig || (() => '');
+  t.fig = () => fig() + (/resumen/.test(globalThis.location?.hash) ? '' : `<a class="btn sec" style="margin:4px 0 18px" href="../g/${slug}/">${texto}</a>`);
+};

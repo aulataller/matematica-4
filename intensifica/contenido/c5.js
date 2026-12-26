@@ -68,7 +68,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 const ruffini = (cs, a) => { const b = [cs[0]]; for (let i = 1; i < cs.length; i++) b.push(cs[i] + a * b[i - 1]); return { b, h: tabla(null, [['', ...cs.map(c => `<b>${n(c)}</b>`)], [n(a), '', ...b.slice(0, -1).map(v => n(a * v))], ['', ...b.map((v, i) => i === b.length - 1 ? `<b>${n(v)}</b>` : n(v))]]) }; };
 CAPS[5] = conMat({
   num: 5, titulo: 'Polinomios: división, raíces y factorización', corto: 'polinomios', neg: true,
-  mapa: [['dividir'], ['resto'], ['raices', 'repetidas'], ['ecuaciones']],
+  mapa: [['dividir'], ['resto'], ['raices', 'repetidas'], ['ecuaciones', 'boceto']],
   fuera: 'Quedan afuera la división por un polinomio de grado 2 (sección 1, página 65) y las pruebas de unicidad y de las raíces fraccionarias (páginas 66 y 69): si entran, estudialas del libro.',
   previo: 'Este capítulo usa <a href="#4/signos">raíces y signo</a> (capítulo 4) y la fórmula resolvente, de Matemática 3.',
   pregunta: '¿qué medidas puede tener una caja si se conoce su volumen?',
@@ -216,6 +216,35 @@ CAPS[5] = conMat({
           q: `Un prisma tiene base cuadrada y su altura es ${h} cm mayor que el lado de la base. El volumen es ${a * a * (a + h)} cm³. ¿Cuánto mide el lado?`, r: a, u: 'cm', pistas: [`La ecuación es {x^2(x + ${h}) = ${a * a * (a + h)}}.`, `Buscá una raíz entera entre los divisores de ${a * a * (a + h)}.`], err: errs(a, [a + h, 'Esa es la altura.'], [a * a, 'Esa es el área de la base.']), por: `{${a}^2 · ${a + h} = ${a * a * (a + h)}}. Un lado mayor daría más volumen y uno menor, menos: es el único.` }) },
         { tipo: 'txt', q: 'Alguien resuelve {x^3 = 4x^2} dividiendo por {x^2} y contesta {x = 4}. ¿Qué perdió?', modelo: 'Perdió la solución x = 0. Dividir por x al cuadrado solo vale si x no es 0. Conviene pasar todo a un miembro: x² (x − 4) = 0, que da 0 y 4.', mirar: ['Encuentra la solución 0.', 'Dice por qué no se puede dividir.'] }
       ]
+    },
+    {
+      id: 'boceto', t: 'De la fórmula al gráfico', sec: 'Subsección 4.3', pag: '72 y 73', antes: ['raices', 'repetidas'],
+      meta: 'Factorizar un polinomio y dibujar su gráfico sin una tabla larga.',
+      esencial: [
+        ['Primero, factorizá.', 'Buscá una raíz entre los divisores del término independiente y dividí.'],
+        ['Con cada raíz, mirá su multiplicidad.', 'Impar: el gráfico cruza. Par: toca y vuelve.'],
+        ['El término principal dice qué pasa lejos.', 'Grado par: los dos lados iguales. Grado impar: uno arriba y otro abajo.'],
+        ['El valor en 0 da el corte vertical.', 'Es el término independiente.'],
+        ['El signo por tramos controla el dibujo.', 'Cambia solo al pasar por una raíz de multiplicidad impar.']
+      ],
+      fig: () => graf({ x: [-4, 3], y: [-4, 12, 4], fun: [[t => (t - 1) ** 2 * (t + 3)]], pts: [[-3, 0, 'cruza', -8, -8], [1, 0, 'toca', 6, -10], [0, 3, '3', 9, -4]], alto: 210, rot: 'Una cúbica que cruza el eje en −3, sube, baja hasta tocarlo en 1 y vuelve a subir. Corta al eje vertical en 3' }),
+      ejemplo: {
+        t: 'Dibujar {f(x) = x^3 + x^2 − 5x + 3}',
+        pasos: [['{f(1) = 1 + 1 − 5 + 3 = 0}', 'Probamos con los divisores de 3. El 1 es raíz.'], ['{(x − 1)(x^2 + 2x − 3)}', 'Dividimos por {x − 1}.'], ['{(x − 1)^2(x + 3)}', 'El trinomio también tiene un factor {x − 1}.'], ['1 doble, −3 simple', 'En 1 toca. En −3 cruza.'], ['{x^3}', 'Es el término principal: viene de abajo y termina arriba.'], ['{f(0) = 3}', 'El corte vertical. Con eso alcanza para el boceto.']]
+      },
+      cuidado: 'Que un número sea raíz no dice si el gráfico cruza. Fijate cuántas veces aparece su factor.',
+      videos: [['boceto-con-dos-raices', 'Un gráfico con pocos datos']],
+      ej: [
+        { tipo: 'num', ini: [2, 1, 3], rnd: () => { let l; do l = [elegir(-3, -2, -1, 1, 2, 3), azar(1, 3), azar(1, 5)]; while (l[0] === -l[2]); return l; }, make: (a, k, b) => { const r = (-a) ** k * b; return {
+          q: `¿En qué altura corta al eje vertical el gráfico de {${fac(a)}${k > 1 ? `^${k}` : ''}(x + ${b})}?`, r, pistas: ['¿Qué entrada tienen los puntos de ese eje?', `Reemplazá {x} por 0: {(${n(-a)})${k > 1 ? `^${k}` : ''} · ${b}}.`], err: errs(r, [-r, 'Revisá el signo de la potencia.'], [-a * b, 'Falta la multiplicidad: ese factor está elevado.'], [a, 'Esa es una raíz: ahí corta al eje horizontal.']), por: `{(${n(-a)})${k > 1 ? `^${k}` : ''} · ${b} = ${n(r)}}.` }; } },
+        { tipo: 'op', ini: [3, 1, 4, 2], rnd: () => { const k = [1, 2, 3, 4]; let a, b; do { a = azar(-5, 5); b = azar(1, 6); } while (!a || a === -b); return [a, elegir(...k), b, azar(1, 2)]; }, make: (a, k, b, j) => ({
+          q: `¿Qué hace el gráfico de {${fac(a)}${k > 1 ? `^${k}` : ''}(x + ${b})${j > 1 ? `^${j}` : ''}} en {x = ${n(a)}}?`, ok: k % 2 ? 0 : 1, ops: ['Cruza el eje', 'Toca el eje y vuelve', 'No llega al eje'], pistas: [`¿Cuántas veces aparece el factor {${fac(a).slice(1, -1)}}?`, `Multiplicidad ${k}: ¿par o impar?`], err: [[k % 2, `La multiplicidad de ${n(a)} es ${k}, que es ${k % 2 ? 'impar' : 'par'}.`], [2, `${n(a)} es raíz: ahí vale 0.`]], por: `Multiplicidad ${k}, ${k % 2 ? 'impar: cambia de signo y cruza' : 'par: no cambia de signo'}.` }) },
+        { tipo: 'num', ini: [3, -2], rnd: () => { let a, b; do { a = azar(-3, 4); b = azar(-6, 6); } while (!a || (a === 2 && b === -4) || !b || a === b || (a === 1 && b === -3) || (a === 2 && b === -1)); return [a, b]; }, make: (a, b) => ({
+          q: `{${pol(por(por([1, -a], [1, -a]), [1, -b]))}} tiene una raíz doble en ${n(a)}. ¿Cuál es la otra raíz?`, r: b, pistas: [`Dividí dos veces por {${fac(a).slice(1, -1)}}.`, `También podés mirar el término independiente: es {−(${n(a)})^2} por la otra raíz.`], err: errs(b, [-b, 'Revisá el signo: el factor es {x} menos la raíz.'], [-a * a * b, 'Ese es el término independiente.']), por: `Queda {${fac(a)}^2${fac(b)}}.` }) },
+        { tipo: 'op', ini: [1], rnd: () => [azar(0, 3)], make: k => { const l = [['x^4 − 9x^2', 0], ['−2x^4 + 5x^3', 1], ['3x^5 − x^4', 2], ['x^3 − 20x^2', 2]][k]; return {
+          q: `Lejos del 0, ¿cómo termina el gráfico de {${l[0]}}?`, ok: l[1], ops: ['Sube de los dos lados', 'Baja de los dos lados', 'Baja a la izquierda y sube a la derecha'], pistas: ['Lejos manda el término de mayor grado.', '¿El grado es par o impar? ¿El coeficiente es positivo?'], err: [0, 1, 2].filter(i => i !== l[1]).map(i => [i, 'Mirá solo el término de mayor grado, con su signo.']), por: `Manda {${l[0].split(' ')[0]}}.` }; } },
+        { tipo: 'txt', q: 'Una polinómica tiene término principal {x^4} y raíces −2 y 3. En −2 cruza el eje. ¿Qué tiene que hacer en 3, si no hay otras raíces? Hacé el boceto.', modelo: 'También cruza. Lejos es positiva de los dos lados. Si en −2 cambia de signo, tiene que volver a cambiar para terminar positiva, y solo puede hacerlo en 3. Las dos multiplicidades son impares y suman 4 o menos: por ejemplo, 1 y 3.', mirar: ['Usa el signo a los dos lados.', 'Concluye que en 3 también cambia de signo.'] }
+      ]
     }
   ],
 
@@ -229,7 +258,9 @@ CAPS[5] = conMat({
     { t: 'repetidas', q: '¿Qué hace el gráfico de {(x − 5)^2(x + 1)} en 5?', ok: 0, ops: ['Toca el eje y vuelve', 'Cruza el eje', 'No llega al eje'], err: { 1: 'El exponente 2 es par: no cambia de signo.', 2: '5 es raíz: ahí vale 0.' } },
     { t: 'repetidas', q: '¿Qué multiplicidad tiene la raíz 0 en {x^3(x − 1)}?', ok: 2, ops: ['0', '1', '3'], err: { 0: 'Ese es el valor de la raíz.', 1: 'Esa es la de la raíz 1.' } },
     { t: 'ecuaciones', q: '¿Cuántas soluciones tiene {x^3 = 16x}?', ok: 1, ops: ['1', '3', '2'], err: { 0: 'Son 0, 4 y −4.', 2: 'Falta alguna: {x(x + 4)(x − 4) = 0}.' } },
-    { t: 'ecuaciones', q: '¿Dónde es {(x − 1)(x − 6) < 0}?', ok: 0, ops: ['Entre 1 y 6', 'Antes de 1 y después de 6', 'Antes de 6'], err: { 1: 'Ahí los dos factores tienen el mismo signo: el producto es positivo.', 2: 'Antes de 1 los dos son negativos: el producto es positivo.' } }
+    { t: 'ecuaciones', q: '¿Dónde es {(x − 1)(x − 6) < 0}?', ok: 0, ops: ['Entre 1 y 6', 'Antes de 1 y después de 6', 'Antes de 6'], err: { 1: 'Ahí los dos factores tienen el mismo signo: el producto es positivo.', 2: 'Antes de 1 los dos son negativos: el producto es positivo.' } },
+    { t: 'boceto', q: '¿Cuántas veces cruza el eje el gráfico de {(x − 4)^2(x + 1)}?', ok: 0, ops: ['Una', 'Dos', 'Tres'], err: { 1: 'En 4 la raíz es doble: toca y vuelve.', 2: 'El grado es 3, pero en 4 no cruza.' } },
+    { t: 'boceto', q: 'Para dibujar un polinomio sin una tabla larga, ¿qué conviene hacer primero?', ok: 1, ops: ['Calcular diez puntos', 'Factorizarlo', 'Dibujar una parábola'], err: { 0: 'Con pocos datos bien elegidos alcanza: raíces, signo y corte vertical.', 2: 'Solo los de grado 2 son parábolas.' } }
   ],
 
   examen: [
@@ -268,7 +299,10 @@ CAPS[5].resumen = {
   ecuaciones: [
     ['Producto igual a 0', 'Pasás todo a un miembro y factorizás. Cada factor da sus soluciones.', '{x^3 = 9x}: {x(x − 3)(x + 3) = 0} da 0, 3 y −3.', '{A · B = 0} solo si {A = 0} o {B = 0}', 'Dividir por {x} hace perder la solución 0.'],
     ['Inecuaciones', 'Con todo en un miembro, buscás dónde el producto es positivo o negativo.', '{(x − 1)(x − 6) < 0} entre 1 y 6: ahí un factor es positivo y el otro, negativo.', '', 'Los extremos entran si la desigualdad acepta el igual.']
+  ],
+  boceto: [
+    ['Dibujar un polinomio', 'Se factoriza, se mira cada raíz, qué pasa lejos y cuánto vale en 0.', '{x^3 + x^2 − 5x + 3 = (x − 1)^2(x + 3)}: cruza en −3, toca en 1 y pasa por la altura 3.', '', 'Multiplicidad impar, cruza. Par, toca.']
   ]
 };
-CAPS[5].figs = { repetidas: 0 };
+CAPS[5].figs = { repetidas: 0, boceto: 0 };
 }
