@@ -66,7 +66,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 }
 CAPS[3] = conMat({
   num: 3, titulo: 'Logaritmos: propiedades y ecuaciones', corto: 'logaritmos', neg: true,
-  mapa: [['definicion'], ['propiedades', 'funcion'], ['exponente', 'adentro'], ['escalas']],
+  mapa: [['definicion'], ['propiedades', 'funcion'], ['exponente', 'adentro'], ['escalas', 'inecuaciones']],
   fuera: 'Quedan afuera el cálculo aproximado de un logaritmo (sección 3.2, página 41) y las ecuaciones con dos potencias (sección 4.1, página 42): si entran, estudialos del libro.',
   previo: 'Este capítulo usa <a href="#2/funcion">la función exponencial</a> (capítulo 2).',
   pregunta: '¿en cuántos años se duplica algo que crece siempre el mismo porcentaje?',
@@ -263,6 +263,34 @@ CAPS[3] = conMat({
         { tipo: 'op', ini: [0], rnd: null, make: () => ({ q: 'En una escala logarítmica de base 10, ¿qué distancia es mayor?', ok: 2, ops: ['De 1 a 10', 'De 900 a 1.000', 'De 5 a 100'], pistas: ['No restes: dividí el mayor por el menor.', 'El cociente más grande da la distancia más larga.'], err: [[0, 'Multiplica por 10. Hay otra que multiplica por más.'], [1, 'Multiplica apenas por 1,1: es muy corta.']], por: 'De 5 a 100 se multiplica por 20.' }) },
         { tipo: 'txt', q: '¿Para qué sirve una escala logarítmica si hay que ubicar 2, 300 y 1.000.000 en la misma recta?', modelo: 'En una escala común, el 2 y el 300 quedarían pegados al 0. En una logarítmica van en 0,3, 2,5 y 6, así que se distinguen. Sirve para comparar cantidades de tamaños muy distintos.', mirar: ['Dice qué pasa en una escala común.', 'Usa los logaritmos para ubicarlos.'] }
       ]
+    },
+    {
+      id: 'inecuaciones', t: 'Inecuaciones exponenciales y logarítmicas', sec: 'Subsección 4.3', pag: '43 y 44', antes: ['exponente', 'adentro'],
+      meta: 'Encontrar todos los valores que cumplen una desigualdad con la incógnita en el exponente o dentro de un logaritmo.',
+      esencial: [
+        ['El logaritmo decimal es creciente: conserva el orden.', 'Se puede aplicar a los dos miembros si son positivos.'],
+        ['Si la base es mayor que 1, su logaritmo es positivo.', 'Al dividir por él, el sentido no cambia.'],
+        ['Si la base está entre 0 y 1, su logaritmo es negativo.', 'Al dividir por él, el sentido se da vuelta.'],
+        ['En una con logaritmos hay dos condiciones.', 'La desigualdad y el dominio: lo de adentro tiene que ser positivo.']
+      ],
+      fig: () => graf({ x: [0, 9], y: [0, 1, 0.2], fun: [[t => .7 ** t]], segs: [[0, .2, 9, .2], [4.51, 0, 4.51, .2]], pts: [[4.51, .2, 'corte en 4,5', 8, -8]], alto: 180, rot: 'La curva 0,7 elevado a x decrece y corta a la altura 0,2 en 4,5. Desde ahí queda por debajo' }),
+      ejemplo: {
+        t: '¿Para qué {x} vale {0,7^x < 0,2}?',
+        pasos: [['{log 0,7^x < log 0,2}', 'El logaritmo conserva el orden.'], ['{x · log 0,7 < log 0,2}', 'Logaritmo de una potencia.'], ['{x > [log 0,2/log 0,7]}', '{log 0,7} es negativo: el sentido se da vuelta.'], ['{x > 4,51}', 'Redondeado. En 5 vale 0,168; en 4, 0,240.']]
+      },
+      cuidado: 'Controlá con un número. Si {x = 10}, {0,7^10} es casi 0: cumple. La solución tiene que incluir los números grandes.',
+      videos: [['sentido-que-se-da-vuelta', '¿Cuándo baja de un décimo?']],
+      ej: [
+        { tipo: 'op', ini: [0.6, 0.3], rnd: () => [elegir(.4, .5, .6, .9, 1.2, 1.5, 2, 3), elegir(.1, .2, .3)], make: (b, c) => { const v = b > 1 ? n(c * 100) : n(c), ok = b > 1 ? 0 : 1; return {
+          q: `En {${n(b)}^x < ${v}}, después de tomar logaritmos queda {x · log ${n(b)} < log ${v}}. Al dividir por {log ${n(b)}}, ¿qué pasa con el sentido?`, ok, ops: ['Sigue igual', 'Se da vuelta', 'Pasa a ser un igual'], pistas: [`¿{log ${n(b)}} es positivo o negativo?`, `¿${n(b)} es mayor o menor que 1?`], err: [[1 - ok, `${n(b)} es ${b > 1 ? 'mayor' : 'menor'} que 1: su logaritmo es ${b > 1 ? 'positivo' : 'negativo'}.`], [2, 'Sigue siendo una desigualdad: se buscan muchos valores.']], por: `{log ${n(b)}} es ${b > 1 ? 'positivo: el sentido se conserva' : 'negativo: el sentido se da vuelta'}.` }; } },
+        { tipo: 'num', ini: [0.9, 0.5], rnd: () => { let b, c; do { b = elegir(.5, .6, .75, .85, .9, .95); c = elegir(.5, .3, .25, .15, .05); } while (Math.log(c) / Math.log(b) % 1 < .04 || Math.log(c) / Math.log(b) % 1 > .96); return [b, c]; }, make: (b, c) => { const v = Math.log(c) / Math.log(b), r = Math.ceil(v); return {
+          q: `Cada lavado deja ${n(b)} de la mancha que había. ¿Cuántos lavados hacen falta para que quede menos de ${n(c)}?`, r, pistas: [`Resolvé {${n(b)}^x < ${n(c)}}.`, `El corte está en {[log ${n(c)}/log ${n(b)}]}. ¿Qué entero sirve?`], err: errs(r, [r - 1, `Con ${r - 1} todavía queda ${n(red(b ** (r - 1), 3))}.`], [red(v, 1), 'Los lavados son enteros. Buscá el primero que cumple.']), por: `{x > ${n(red(v, 2))}}: el primer entero es ${r}.` }; } },
+        { tipo: 'num', ini: [2, 5, 4], rnd: () => { let l; do l = [elegir(2, 3), azar(2, 9), azar(2, 5)]; while ((l[0] === 2 && l[2] === 4 && l[1] === 3) || (l[0] === 3 && l[2] > 3)); return l; }, make: (b, a, k) => ({
+          q: `La solución de {log_${b}(x − ${a}) < ${k}} es un intervalo. ¿Cuáles son sus extremos?`, r: [a, a + b ** k], rot: ['Desde', 'Hasta'], pistas: ['¿Qué tiene que cumplir lo de adentro del logaritmo?', `Además, {x − ${a} < ${b}^${k}}.`], err: [[[0, a + b ** k], `Lo de adentro es {x − ${a}}: tiene que ser positivo.`], [[a, b ** k], `Falta sumar ${a}.`]], por: `{x − ${a} > 0} y {x − ${a} < ${b ** k}}: entre ${a} y ${a + b ** k}.` }) },
+        { tipo: 'num', ini: [500, 5, 1200], rnd: () => { let l; do l = [azar(2, 9) * 100, elegir(5, 8, 10, 20), azar(10, 30) * 100]; while (Math.log(l[2] / l[0]) / Math.log(1 + l[1] / 100) % 1 < .04 || Math.log(l[2] / l[0]) / Math.log(1 + l[1] / 100) % 1 > .96); return l; }, make: (C, i, M) => { const b = 1 + i / 100, v = Math.log(M / C) / Math.log(b), r = Math.ceil(v); return {
+          q: `Una página tiene ${C} lectores y crece un ${i} % por semana. ¿Después de cuántas semanas enteras pasa de ${n(M)}?`, r, pistas: [`Resolvé {${C} · ${n(b)}^x > ${n(M)}}.`, `Dividí por ${C} antes de tomar logaritmos.`], err: errs(r, [r - 1, 'Con una semana menos no llega.'], [Math.ceil((M - C) / (C * i / 100)), 'Eso sería sumando siempre lo mismo. Acá crece por multiplicación.']), por: `{x > [log ${n(red(M / C, 3))}/log ${n(b)}] ≈ ${n(red(v, 2))}}. La primera es ${r}.` }; } },
+        { tipo: 'txt', q: 'Alguien resuelve {0,5^x > 8} y contesta {x > −3}. Probá con {x = 0}. ¿Qué pasó?', modelo: 'Con 0 da 1, que no es mayor que 8. El corte está bien, porque 0,5 a la −3 es 8, pero el sentido está al revés: el logaritmo de 0,5 es negativo y al dividir se da vuelta. La solución es x < −3.', mirar: ['Controla con un número.', 'Dice que el logaritmo de 0,5 es negativo.'] }
+      ]
     }
   ],
 
@@ -278,7 +306,9 @@ CAPS[3] = conMat({
     { t: 'adentro', q: 'Resolvé {log_2 (x + 1) = 5}.', ok: 0, ops: ['31', '9', '4'], err: { 1: '{2^5} es 32, no 10.', 2: 'Falta usar la base 2.' } },
     { t: 'adentro', q: 'En {log x + log (x − 3) = 1} las candidatas son 5 y −2. ¿Cuál es la solución?', ok: 2, ops: ['5 y −2', '−2', '5'], err: { 0: 'Con −2 los logaritmos no existen.', 1: 'Con −2 los logaritmos no existen.' } },
     { t: 'escalas', q: 'El pH baja de 8 a 6. ¿Qué pasa con la concentración de iones hidrógeno?', ok: 1, ops: ['Baja 2 unidades', 'Se multiplica por 100', 'Se multiplica por 2'], err: { 0: 'Al bajar el pH, la concentración sube.', 2: 'Cada unidad multiplica por 10.' } },
-    { t: 'escalas', q: 'En una escala logarítmica, ¿qué número está en el medio entre 10 y 1.000?', ok: 0, ops: ['100', '505', '500'], err: { 1: 'Ese es el promedio: vale en una escala común.', 2: 'Avanzar la mitad multiplica dos veces por el mismo número.' } }
+    { t: 'escalas', q: 'En una escala logarítmica, ¿qué número está en el medio entre 10 y 1.000?', ok: 0, ops: ['100', '505', '500'], err: { 1: 'Ese es el promedio: vale en una escala común.', 2: 'Avanzar la mitad multiplica dos veces por el mismo número.' } },
+    { t: 'inecuaciones', q: '¿Para qué {x} vale {0,5^x < 0,25}?', ok: 2, ops: ['{x < 2}', '{x = 2}', '{x > 2}'], err: { 0: 'Con 1 da 0,5, que no es menor que 0,25. La función decrece.', 1: 'En 2 da justo 0,25. Se piden los que dan menos.' } },
+    { t: 'inecuaciones', q: 'En {log_2(x − 7) < 3}, además de {x < 15}, ¿qué hay que pedir?', ok: 0, ops: ['{x > 7}', '{x > 0}', 'Nada más'], err: { 1: 'Lo que tiene que ser positivo es lo de adentro, {x − 7}.', 2: 'Con {x = 1} lo de adentro es −6, y ese logaritmo no existe.' } }
   ],
 
   examen: [
@@ -322,7 +352,12 @@ CAPS[3].resumen = {
   escalas: [
     ['Distancias que multiplican', 'Avanzar lo mismo multiplica siempre por lo mismo.', 'De 1 a 10 hay la misma distancia que de 100 a 1.000: en las dos se multiplica por 10.', '', 'Cada número va en el lugar de su logaritmo.'],
     ['El pH', 'Es el exponente de la concentración, con el signo cambiado. Una unidad menos es 10 veces más.', 'Con {H = 10^{−3}}, el pH es 3. Con pH 1 hay 100 veces más iones.', '{pH = −log H}', 'Cuanto más bajo, más ácido.']
+  ],
+  inecuaciones: [
+    ['La incógnita en el exponente', 'Se toman logaritmos. Si la base es menor que 1, al dividir se da vuelta el sentido.', '{0,7^x < 0,2} da {x > 4,51}.', '', 'Controlá con un número grande.'],
+    ['Dentro de un logaritmo', 'Son dos condiciones: la desigualdad y que lo de adentro sea positivo.', '{x − 7 < 8} y {x − 7 > 0}: entre 7 y 15.', '', '']
   ]
 };
-CAPS[3].figs = { funcion: 0, escalas: 0 };
+CAPS[3].figs = { funcion: 0, escalas: 0, inecuaciones: 0 };
 }
+mover(3, 'funcion', 'cruce', 'Mover el cruce');

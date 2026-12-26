@@ -286,3 +286,4 @@ CAPS[4].resumen = {
 };
 CAPS[4].figs = { potencias: 0, cubica: 0, lejos: 1, signos: 0 };
 }
+mover(4, 'signos', 'raiz', 'Arrastrar una raíz');

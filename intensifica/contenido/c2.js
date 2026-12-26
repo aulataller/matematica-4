@@ -66,7 +66,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 }
 CAPS[2] = conMat({
   num: 2, titulo: 'Función exponencial: crecimiento y decrecimiento', corto: 'función exponencial', neg: true,
-  mapa: [['entre'], ['funcion'], ['mover', 'encontrar'], ['comparar']],
+  mapa: [['entre'], ['funcion'], ['mover', 'encontrar'], ['comparar', 'interes']],
   fuera: 'Quedan afuera los exponentes irracionales (sección 1, página 23) y las pruebas de la sección 2.2 (página 25) y de la 5 (páginas 31 y 32): si entran, estudialos del libro.',
   previo: 'Este capítulo usa <a href="#1/geometrica">sucesiones geométricas</a> (capítulo 1).',
   pregunta: '¿cuánto medicamento queda a mitad de camino entre dos mediciones?',
@@ -257,6 +257,34 @@ CAPS[2] = conMat({
           err: errs(k, [k - 1, `Con ${k - 1}, {2^{${k - 1}} = ${2 ** (k - 1)}} y {${c} · ${k - 1} = ${c * (k - 1)}}.`], [k + 1, 'Hay uno anterior que ya cumple.']), por: `{2^${k} = ${2 ** k}} y {${c} · ${k} = ${c * k}}.` }; } },
         { tipo: 'txt', q: 'Una planta mide 2 cm y crece 2 cm por semana. Otra mide 2 cm y duplica su altura cada semana. A la semana miden lo mismo. ¿Siguen igual? Explicá.', modelo: 'No. A la semana las dos miden 4 cm. A las dos semanas, la primera mide 6 y la segunda 8; a las tres, 8 y 16. Una suma siempre 2 y la otra suma cada vez lo que ya tenía.', mirar: ['Calcula por lo menos dos semanas más.', 'Distingue sumar lo mismo de multiplicar por lo mismo.'] }
       ]
+    },
+    {
+      id: 'interes', t: 'Interés compuesto e inflación', sec: 'Subsección 4.3', pag: '30', antes: ['encontrar'],
+      meta: 'Calcular aumentos seguidos y saber si alcanza para comprar más o menos que antes.',
+      esencial: [
+        ['Cada aumento es una multiplicación.', 'Sumar un 5 % es multiplicar por 1,05.'],
+        ['En el interés compuesto, el interés se suma al capital y también da interés.', 'Con {n} períodos se multiplica {n} veces: {C · (1 + i)^n}.'],
+        ['La inflación funciona igual con los precios.', 'Un 5 % por mes no es un 60 % por año: es más.'],
+        ['Para saber cuánto podés comprar, dividí.', 'Lo que se multiplicó la plata sobre lo que se multiplicaron los precios.'],
+        ['Si el cociente es mayor que 1, alcanza para más.', 'Si es menor que 1, alcanza para menos, aunque haya más pesos.']
+      ],
+      ejemplo: {
+        t: 'Se ahorran $80.000 al 5 % mensual durante 3 meses. Los precios suben un 20 % en ese tiempo. ¿Alcanza para más?',
+        pasos: [['{80.000 · 1,05^3 = 92.610}', 'Tres veces por 1,05. Hay $92.610.'], ['{1,05^3 ≈ 1,158}', 'Por eso se multiplicó la plata.'], ['1,20', 'Por eso se multiplicaron los precios.'], ['{[1,158/1,20] ≈ 0,965}', 'Lo que se puede comprar, comparado con el principio.'], ['un 3,5 % menos', 'Hay más pesos, pero alcanzan para menos.']]
+      },
+      cuidado: 'Los porcentajes seguidos no se suman. Dos aumentos del 10 % son {1,1 · 1,1 = 1,21}: un 21 %.',
+      videos: [['plata-y-precios', 'Más pesos, ¿más compras?']],
+      ej: [
+        { tipo: 'num', ini: [30000, 10, 3], rnd: () => { let l; do l = [azar(1, 9) * 10000, elegir(5, 10, 20), azar(2, 3)]; while (l[0] === 80000 && l[1] === 5 && l[2] === 3); return l; }, make: (C, i, k) => { const r = Math.round(C * (1 + i / 100) ** k * 100) / 100; return {
+          q: `Se depositan $${n(C)} al ${i} % mensual y el interés se capitaliza cada mes. ¿Cuánto hay a los ${k} meses?`, r, u: 'pesos', pistas: [`¿Por qué número se multiplica cada mes?`, `{${n(C)} · ${n(1 + i / 100)}^${k}}.`], err: errs(r, [C * (1 + i * k / 100), 'Sumaste siempre el mismo interés. Cada mes se calcula sobre lo que ya hay.'], [C * (1 + i / 100), 'Eso es después de un solo mes.']), por: `{${n(C)} · ${n(1 + i / 100)}^${k} = ${n(r)}}.` }; } },
+        { tipo: 'num', ini: [10, 20], rnd: () => [elegir(5, 10, 20, 30), elegir(10, 15, 25, 40, 50)], make: (a, b) => { const r = red((1 + a / 100) * (1 + b / 100) * 100 - 100, 2); return {
+          q: `Un alquiler sube un ${a} % y meses después, un ${b} %. ¿Qué porcentaje subió en total?`, r, u: '%', pistas: ['Escribí cada suba como una multiplicación.', `{${n(1 + a / 100)} · ${n(1 + b / 100)}}. ¿Cuánto pasa de 1?`], err: errs(r, [a + b, 'La segunda suba se calcula sobre el precio que ya había subido.'], [red((1 + a / 100) * (1 + b / 100), 4), 'Por ese número se multiplica. ¿Qué porcentaje de aumento es?']), por: `{${n(1 + a / 100)} · ${n(1 + b / 100)} = ${n(red(1 + r / 100, 4))}}: un ${n(r)} % más.` }; } },
+        { tipo: 'op', ini: [30, 25], rnd: () => { const a = 5 * azar(2, 12); return [a, a + 5 * elegir(-3, -2, -1, 1, 2, 3)]; }, make: (s, q) => { const ok = s > q ? 2 : 0; return {
+          q: `En un año un sueldo subió un ${s} % y los precios, un ${q} %. ¿Qué pasó con lo que se puede comprar?`, ok, ops: ['Alcanza para menos', 'Alcanza para lo mismo', 'Alcanza para más'], pistas: ['Compará los dos aumentos.', `{[${n(1 + s / 100)}/${n(1 + q / 100)}]}: ¿es mayor o menor que 1?`], err: [[ok ? 0 : 2, ok ? 'El sueldo subió más que los precios.' : 'Hay más pesos, pero los precios subieron más.'], [1, 'Para eso tendrían que haber subido lo mismo.']], por: `{[${n(1 + s / 100)}/${n(1 + q / 100)}]} es ${ok ? 'mayor' : 'menor'} que 1.` }; } },
+        { tipo: 'num', ini: [800, 1000], rnd: () => { const [a, b] = elegir([800, 1000], [500, 1000], [600, 750], [900, 1200], [1200, 1500], [400, 1000], [1200, 1600]); return [a, b]; }, make: (a, b) => { const r = red((1 - a / b) * 100, 2); return {
+          q: `Un kilo de yerba pasa de $${n(a * 10)} a $${n(b * 10)}. Con la misma plata, ¿qué porcentaje menos de yerba se compra?`, r, u: '%', pistas: ['La cantidad que se compra es la plata dividida por el precio.', `Queda multiplicada por {[${n(a * 10)}/${n(b * 10)}] = ${n(a / b)}}.`], err: errs(r, [red((b / a - 1) * 100, 2), 'Ese es el aumento del precio. La cantidad baja en otro porcentaje.'], [red(a / b * 100, 2), 'Ese porcentaje es lo que se sigue comprando.']), por: `Se compra ${n(a / b)} de lo de antes: un ${n(r)} % menos.` }; } },
+        { tipo: 'txt', q: 'Un banco ofrece un 60 % anual o un 5 % mensual capitalizado cada mes. Alguien dice que es lo mismo, porque 5 por 12 es 60. ¿Qué conviene?', modelo: 'Conviene el 5 % mensual. Cada mes el interés se calcula también sobre los intereses anteriores: en un año se multiplica por 1,05 a la 12, que es cerca de 1,80. Es un 80 %, más que un 60 %.', mirar: ['Usa una potencia, no una suma.', 'Dice que el interés también da interés.'] }
+      ]
     }
   ],
 
@@ -270,7 +298,9 @@ CAPS[2] = conMat({
     { t: 'encontrar', q: 'Algo crece 7 % por año. ¿Cuál es la fórmula después de {x} años?', ok: 0, ops: ['{k · 1,07^x}', '{k · 0,07^x}', '{k · 7^x}'], err: { 1: 'Con 0,07 queda solo el aumento. Falta lo que ya había.', 2: 'Eso sería multiplicarse por 7 cada año.' } },
     { t: 'encontrar', q: 'Una exponencial da 6 en {x = 1} y 48 en {x = 4}. ¿Cuál es la base?', ok: 1, ops: ['8', '2', '14'], err: { 0: 'Ese es el factor de tres pasos.', 2: 'Repartiste la diferencia: eso es lineal.' } },
     { t: 'comparar', q: '¿Cuál de estas listas es exponencial?', ok: 2, ops: ['2, 5, 8, 11', '2, 5, 10, 17', '2, 6, 18, 54'], err: { 0: 'Suma siempre 3: es lineal.', 1: 'Suma 3, 5, 7: es cuadrática.' } },
-    { t: 'comparar', q: 'Para {x} = 0, 1, 2, 3 salen 0, 3, 12, 27. ¿Qué es siempre igual?', ok: 0, ops: ['Las segundas diferencias', 'Las diferencias', 'Los cocientes'], err: { 1: 'Son 3, 9 y 15.', 2: 'De 3 a 12 es 4 y de 12 a 27, 2,25.' } }
+    { t: 'comparar', q: 'Para {x} = 0, 1, 2, 3 salen 0, 3, 12, 27. ¿Qué es siempre igual?', ok: 0, ops: ['Las segundas diferencias', 'Las diferencias', 'Los cocientes'], err: { 1: 'Son 3, 9 y 15.', 2: 'De 3 a 12 es 4 y de 12 a 27, 2,25.' } },
+    { t: 'interes', q: 'Un precio sube un 10 % por mes durante dos meses. ¿Cuánto subió en total?', ok: 1, ops: ['20 %', '21 %', '100 %'], err: { 0: 'El segundo aumento se calcula sobre un precio más alto.', 2: 'Se multiplica 1,1 por 1,1, no 10 por 10.' } },
+    { t: 'interes', q: 'Un ahorro creció un 8 % y los precios, un 12 %. ¿Para qué alcanza?', ok: 0, ops: ['Para comprar menos que antes', 'Para comprar un 8 % más', 'Para comprar un 4 % más'], err: { 1: 'Hay un 8 % más de pesos, pero todo cuesta más.', 2: 'Los precios subieron más que el ahorro.' } }
   ],
 
   examen: [
@@ -310,7 +340,12 @@ CAPS[2].resumen = {
   ],
   comparar: [
     ['¿Qué se repite en la tabla?', 'Con entradas a pasos iguales, mirá primero las diferencias, después las diferencias de las diferencias y por último los cocientes.', '7, 10, 13: suma 3. Lineal.<br>1, 4, 9, 16: suma 3, 5, 7. Cuadrática.<br>5, 10, 20: multiplica por 2. Exponencial.', '', '']
+  ],
+  interes: [
+    ['Aumentos seguidos', 'Cada aumento multiplica lo que ya hay. Por eso se multiplican, no se suman.', '$80.000 al 5 % durante 3 meses: {80.000 · 1,05^3 = 92.610}.', '{C · (1 + i)^n}, con {i} escrito como decimal.', 'Dos aumentos del 10 % son un 21 %.'],
+    ['¿Alcanza para más?', 'Se divide lo que creció la plata por lo que crecieron los precios.', 'Plata por 1,3 y precios por 1,25: {[1,3/1,25] = 1,04}, un 4 % más.', '', 'Si da menos que 1, alcanza para menos.']
   ]
 };
 CAPS[2].figs = { entre: 0, funcion: 0, mover: 0, comparar: 0 };
 }
+mover(2, 'mover', 'exponencial', 'Mover la exponencial');

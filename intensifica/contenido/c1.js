@@ -66,7 +66,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 }
 CAPS[1] = conMat({
   num: 1, titulo: 'Sucesiones: aritméticas y geométricas', corto: 'sucesiones', neg: true,
-  mapa: [['regla'], ['aritmetica', 'geometrica'], ['sumarit', 'sumgeo'], ['equilibrio']],
+  mapa: [['regla', 'reales'], ['aritmetica', 'geometrica'], ['sumarit', 'sumgeo'], ['equilibrio']],
   fuera: 'Quedan afuera la sucesión de Fibonacci (sección 1, página 9) y el gráfico en escalera del equilibrio (sección 5.1, página 17): si entran, estudialos del libro.',
   previo: 'Este capítulo usa la función lineal, de Matemática 2. El libro la repasa en la página 10.',
   pregunta: '¿conviene cobrar siempre lo mismo o empezar con poco y duplicar?',
@@ -308,6 +308,37 @@ CAPS[1] = conMat({
           err: [[0, 'Eso pasa si la distancia se multiplica por un número entre 0 y 1.'], [2, `La distancia se multiplica por ${n(q)}: no queda igual.`]], por: `La distancia se multiplica por ${n(q)}: crece en cada paso.` }) },
         { tipo: 'txt', q: 'Dos sucesiones cumplen {a_{n + 1} = 0,8a_n + 20}. Una empieza en 10 y la otra en 300. ¿Terminan en lugares distintos? Explicá.', modelo: 'No, las dos se acercan a 100. El equilibrio sale de x = 0,8x + 20 y no depende del comienzo. A una le faltan 90 y a la otra le sobran 200, pero esas distancias se multiplican por 0,8 en cada paso y se achican: una sube y la otra baja.', mirar: ['Calcula el equilibrio, 100.', 'Dice que la distancia al equilibrio se achica en los dos casos.'] }
       ]
+    },
+    {
+      id: 'reales', t: 'Números reales: aproximar y medir', sec: 'Antes de empezar', pag: '7', antes: [],
+      meta: 'Ubicar raíces en la recta, truncar, redondear y leer distancias al 0.',
+      esencial: [
+        ['Una raíz como {√(20)} es un número, con un lugar exacto en la recta.', 'Es la diagonal de un rectángulo de 4 por 2, porque {4^2 + 2^2 = 20}.'],
+        ['Truncar es cortar las cifras que siguen.', '4,4721… con dos decimales: 4,47.'],
+        ['Redondear es elegir el más cercano.', 'Mirá la primera cifra que se va: con 5 o más, sube.'],
+        ['Una medición da un intervalo.', 'Un instrumento más fino lo achica, pero no da un punto exacto.'],
+        ['{|x|} es la distancia de {x} al 0.', '{|x| < 5} son los que están entre −5 y 5.']
+      ],
+      fig: () => { const u = 60, X = v => 24 + v * u, y = 146, d = Math.sqrt(20), h = 2 * u; let s = L(8, y, 330, y).replace('/>', ` ${PUNTA}/>`); [0, 1, 2, 3, 4].forEach(v => s += L(X(v), y - 4, X(v), y + 4) + T(X(v), y + 20, v)); s += P([[X(0), y], [X(4), y], [X(4), y - h], [X(0), y - h]], 'cl') + `<line x1="${X(0)}" y1="${y}" x2="${X(4)}" y2="${y - h}" class="gr"/><path class="eje" d="M${X(4)} ${y - h}A${d * u} ${d * u} 0 0 1 ${X(d)} ${y}"/>` + C(X(d), y, 4.5, 'n') + T(X(d) + 14, y + 20, '√20', 'f') + T(X(2) - 14, y - h / 2 - 12, '√20', 'f') + T(X(4) - 10, y - h / 2 + 24, 2); return svg(340, 174, s, 'Un rectángulo de 4 por 2 apoyado en la recta numérica. Su diagonal, llevada con el compás, marca la raíz de 20, casi en la mitad entre 4 y 5'); },
+      ejemplo: {
+        t: '¿Dónde está {√(29)}? Truncalo y redondealo a dos decimales',
+        pasos: [['{5^2 + 2^2 = 29}', 'Es la diagonal de un rectángulo de 5 por 2.'], ['{5^2 < 29 < 6^2}', 'Está entre 5 y 6.'], ['5,38516…', 'La calculadora muestra las primeras cifras.'], ['5,38', 'Truncado: cortamos.'], ['5,39', 'Redondeado: sigue un 5, así que sube.']]
+      },
+      cuidado: '5,39 no es {√(29)}: es una aproximación. {5,39^2 = 29,0521}.',
+      videos: [['una-raiz-en-la-recta', '¿Dónde está la raíz de veinte?']],
+      ej: [
+        { tipo: 'num', ini: [3.7468], rnd: () => { let v; do v = azar(11000, 99999) / 10000; while (v * 1e4 % 10 === 0 || v * 1e3 % 10 < 1); return [v]; }, make: v => { const c = Math.floor(v * 100 + 1e-7) / 100, r = Math.round(v * 100 + 1e-7) / 100; return {
+          q: `Un número empieza con ${n(v)}… Truncalo y redondealo a dos decimales.`, r: [c, r], rot: ['Truncado', 'Redondeado'], pistas: ['Truncar es cortar. No mira lo que sigue.', 'Para redondear, mirá la tercera cifra después de la coma: ¿es 5 o más?'],
+          err: [[[r, c], 'Están cambiados.'], [[c, +(c + .01).toFixed(2)], 'La tercera cifra es menor que 5: el más cercano no sube.']].filter(z => z[0].join() !== [c, r].join()), por: `Cortado queda ${n(c)}. La tercera cifra es ${Math.floor(v * 1000 + 1e-7) % 10}: el más cercano es ${n(r)}.` }; } },
+        { tipo: 'num', ini: [55], rnd: () => { let k; do k = azar(11, 140); while (Number.isInteger(Math.sqrt(k)) || k === 50 || k === 90); return [k]; }, make: k => { const a = Math.floor(Math.sqrt(k)); return {
+          q: `¿Entre qué enteros consecutivos está {√(${k})}?`, r: [a, a + 1], rot: ['Entre', 'y'], pistas: ['Buscá cuadrados cercanos.', `{${a}^2 = ${a * a}}. ¿Y el siguiente?`], err: [[[a - 1, a], `{${a}^2 = ${a * a}}, que todavía es menor que ${k}.`], [[a * a, (a + 1) ** 2], 'Esos son los cuadrados. Se piden los números.']], por: `{${a}^2 = ${a * a}} y {${a + 1}^2 = ${(a + 1) ** 2}}.` }; } },
+        { tipo: 'num', ini: [4, 1], rnd: () => { let a, b; do { a = azar(2, 7); b = azar(1, a); } while (Number.isInteger(Math.sqrt(a * a + b * b)) || (a === 2 && b === 1)); return [a, b]; }, make: (a, b) => ({
+          q: `La diagonal de un rectángulo de ${a} por ${b} se lleva a la recta con el compás, desde el 0. Marca {√(k)}. ¿Cuánto vale {k}?`, r: a * a + b * b, pistas: ['La diagonal es la hipotenusa de un triángulo rectángulo.', `{k = ${a}^2 + ${b}^2}.`], err: errs(a * a + b * b, [a + b, 'Se suman los cuadrados de los lados, no los lados.'], [a * a - b * b, 'La diagonal es la hipotenusa: los cuadrados se suman.']), por: `{${a}^2 + ${b}^2 = ${a * a + b * b}}.` }) },
+        { tipo: 'op', ini: [4, 0], rnd: () => [azar(4, 15), azar(0, 1)], make: (a, k) => ({
+          q: `¿Qué números cumplen {|x| ${k ? '>' : '<'} ${a}}?`, ok: k ? 2 : 1, ops: [`Solo los ${k ? 'mayores' : 'menores'} que ${a}`, `Los que están entre −${a} y ${a}`, `Los menores que −${a} y los mayores que ${a}`], pistas: ['{|x|} es la distancia al 0.', `¿Están a ${k ? 'más' : 'menos'} de ${a} del 0? Mirá los dos lados.`],
+          err: [[0, k ? `También −${a + 1} está a más de ${a} del 0.` : `−${a + 5} es menor que ${a}, pero está lejos del 0.`], [k ? 1 : 2, k ? `Esos están a menos de ${a}.` : `Esos están a más de ${a}.`]], por: `Son los que están a ${k ? 'más' : 'menos'} de ${a} del 0, para los dos lados.` }) },
+        { tipo: 'txt', q: 'Con una regla se mide un lado y da entre 4,3 y 4,4 cm. Alguien dice: "con una regla mejor sabríamos la medida exacta". ¿Qué le contestás?', modelo: 'Una regla mejor achica el intervalo: por ejemplo, entre 4,35 y 4,36. Pero toda medición da un intervalo, nunca un solo punto. La medida exacta se conoce con un razonamiento, no con un instrumento.', mirar: ['Dice que el intervalo se achica.', 'Dice que nunca llega a un solo número.'] }
+      ]
     }
   ],
 
@@ -323,7 +354,9 @@ CAPS[1] = conMat({
     { t: 'sumgeo', q: 'Si {S = 1 + 4 + 16 + 64}, ¿cuánto da {4S − S}?', ok: 0, ops: ['{256 − 1}', '{64 − 1}', '{4 · 85}'], err: { 1: 'En {4S} el último término es {4 · 64 = 256}.', 2: 'Eso es {4S}. Falta restar {S}.' } },
     { t: 'sumgeo', q: '¿Cuánto suman 3 + 6 + 12 + 24 + 48?', ok: 1, ops: ['48', '93', '127,5'], err: { 0: 'Ese es solo el último término.', 2: 'Usaste la fórmula de las aritméticas.' } },
     { t: 'equilibrio', q: '¿Qué ecuación da el equilibrio de {a_{n + 1} = 0,4a_n + 18}?', ok: 2, ops: ['{0,4x + 18 = 0}', '{0,4x = 18}', '{x = 0,4x + 18}'], err: { 0: 'Pediste que el término siguiente sea 0. Tiene que ser igual al anterior.', 1: 'Al restar {0,4x} queda {0,6x = 18}.' } },
-    { t: 'equilibrio', q: 'Una sucesión con equilibrio 50 empieza en 90 y multiplica por 0,5 la distancia en cada paso. ¿Cuál es el segundo término?', ok: 0, ops: ['70', '45', '20'], err: { 1: 'Dividiste el 90. Se reduce a la mitad la distancia, que es 40.', 2: 'Esa es la distancia nueva. Falta sumarla al 50.' } }
+    { t: 'equilibrio', q: 'Una sucesión con equilibrio 50 empieza en 90 y multiplica por 0,5 la distancia en cada paso. ¿Cuál es el segundo término?', ok: 0, ops: ['70', '45', '20'], err: { 1: 'Dividiste el 90. Se reduce a la mitad la distancia, que es 40.', 2: 'Esa es la distancia nueva. Falta sumarla al 50.' } },
+    { t: 'reales', q: 'Redondeá 2,3476 a dos decimales.', ok: 1, ops: ['2,34', '2,35', '2,3'], err: { 0: 'Eso es truncar. La cifra que sigue es 7: el más cercano es mayor.', 2: 'Ese tiene un solo decimal.' } },
+    { t: 'reales', q: '¿Qué es {√(20)}?', ok: 2, ops: ['4,47', 'Una cuenta sin resultado', 'Un número entre 4 y 5'], err: { 0: 'Es una aproximación: {4,47^2 = 19,9809}.', 1: 'Es un número real: tiene un lugar exacto en la recta.' } }
   ],
 
   examen: [
@@ -367,7 +400,11 @@ CAPS[1].resumen = {
   equilibrio: [
     ['La cantidad que no cambia', 'Es la cantidad en la que lo que sale es igual a lo que entra.', 'Sale la mitad y entran 50. Con 100 salen 50 y entran 50.', 'Con {a_{n + 1} = q · a_n + s}, se resuelve {x = q · x + s}', 'Se llama valor de equilibrio.'],
     ['¿Se acerca o se aleja?', 'En cada paso, la distancia al equilibrio se multiplica por la razón.', 'Con razón 0,5 falta 80, después 40, 20, 10: se acerca.', 'Si {0 < q < 1} se acerca. Si {q > 1} se aleja.', 'No depende de dónde empiece, salvo que empiece justo en el equilibrio.']
+  ],
+  reales: [
+    ['Aproximar', 'Truncar es cortar. Redondear es elegir el más cercano.', '5,38516…: truncado, 5,38; redondeado, 5,39.', '', 'La aproximación no es el número: por eso se escribe ≈.'],
+    ['Una raíz en la recta', 'La diagonal de un rectángulo se lleva a la recta con el compás.', '{4^2 + 2^2 = 20}: la diagonal de un rectángulo de 4 por 2 mide {√(20)}.', '', 'Está entre 4 y 5.']
   ]
 };
-CAPS[1].figs = { aritmetica: 0, geometrica: 0, sumarit: 0, equilibrio: 1 };
+CAPS[1].figs = { aritmetica: 0, geometrica: 0, sumarit: 0, equilibrio: 1, reales: 1 };
 }

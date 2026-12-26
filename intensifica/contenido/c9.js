@@ -268,3 +268,4 @@ CAPS[9].resumen = {
 };
 CAPS[9].figs = { mediatriz: 1, circunferencia: 0, parabola: 0, zonas: 0 };
 }
+mover(9, 'parabola', 'parabola', 'Mover la parábola');
