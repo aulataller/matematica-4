@@ -17,8 +17,7 @@ const PARABOLA = (() => {
       F: { nombre: 'Foco F', pasos: [2], salto: .5, en: e => ({ x: 0, y: e.f }), mover(e, p) { e.f = Math.round(entre(p.y, 1, 5) * 2) / 2; e.d = entre(e.d, -limite(e.f), limite(e.f)); } }
     },
     dibujo(e, g, paso, ya) {
-      const F = { x: 0, y: e.f }, D = { x: e.d, y: 0 }, p = P(e), M = { x: e.d / 2, y: e.f / 2 }, l = Math.hypot(e.d, e.f), u = { x: e.f / l, y: -e.d / l }, w = { x: -u.y, y: u.x };
-      const s = Math.sign(u.y) || 1;
+      const F = { x: 0, y: e.f }, D = { x: e.d, y: 0 }, p = P(e), M = { x: e.d / 2, y: e.f / 2 }, l = Math.hypot(e.d, e.f), u = { x: e.f / l, y: e.d / l }, w = { x: -u.y, y: u.x };
       return g.seg({ x: -5.3, y: 0 }, { x: 5.3, y: 0 }) + (paso >= 2 ? curva(g, 3, 'gris') + curva(g, e.f, 'lc') : ya ? curva(g, 3, 'lc') : e.m.filter(i => Math.abs(i / 5) <= limite(e.f)).map(i => g.pto({ x: i / 5, y: alturaP(e.f, i / 5) }, 'pc', 3)).join(''))
         + g.seg(F, D, 'fino guion') + g.seg({ x: M.x - 12 * u.x, y: M.y - 12 * u.y }, { x: M.x + 12 * u.x, y: M.y + 12 * u.y }, 'fino') + g.recto(M, u, w, 7)
         + g.seg(p, F, 'la') + g.seg(p, D, 'lb') + (e.d ? g.recto(D, { x: -Math.sign(e.d), y: 0 }, { x: 0, y: 1 }) : '') + g.pto(F) + g.pto(p, 'fijo', 6)
