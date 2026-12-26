@@ -84,6 +84,20 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 Para reemplazar un video ya impreso en el libro se sobrescribe el MP4 con el mismo
 slug: el QR sigue funcionando. Nunca cambiar ni borrar un slug que ya está en un QR impreso.
 
+## Actividades para mover figuras
+
+Páginas propias que acompañan los recuadros del libro con graficadores o programas de geometría. Sus direcciones van impresas en códigos QR: no se cambian ni se borran.
+
+| Actividad | Libro | Dirección |
+|---|---|---|
+| Mover una exponencial | C2 §3 | `/g/exponencial/` |
+| Resolver mirando un cruce | C3 §3.2 | `/g/cruce/` |
+| Arrastrar una raíz | C4 §4.1 | `/g/raiz/` |
+| Correr las asíntotas | C6 §2 | `/g/asintotas/` |
+| Una parábola con rastro | C9 §3 | `/g/parabola/` |
+
+`g/g.js` y `g/g.css` son comunes a todas, e iguales en Matemática 4 y 5; cada carpeta tiene su `actividad.js`. No usan programas ni servicios externos, salvo las letras de Google Fonts.
+
 ## Ejercicios
 
 `ejercicios/N/` tiene los ejercicios con gráficos del capítulo N: la página, la hoja para imprimir y las respuestas.
