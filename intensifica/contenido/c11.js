@@ -222,7 +222,7 @@ CAPS[11] = conMat({
         ['Escribí dos resultados posibles antes de contar.', ''],
         ['¿Cambiar el orden da otro resultado?', ''],
         ['¿Se puede repetir?', ''],
-        ['Las etapas se multiplican. Los casos separados se suman.', '"Al menos uno" se cuenta por lo contrario.']
+        ['Las etapas se multiplican, si lo elegido en una no cambia cuántas opciones hay en la otra. Los casos separados se suman.', '"Al menos uno" se cuenta por lo contrario.']
       ],
       fig: () => tabla(['', 'Importa el orden', 'No importa'], [['No se repite', formulaM4('n · (n − 1) · …'), formulaM4('(n|k)')], ['Se repite', formulaM4('n^k'), formulaM4('(k + n − 1|n − 1)')]]),
       ejemplo: {
