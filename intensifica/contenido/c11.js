@@ -69,7 +69,7 @@ const fila = (t, y = 22) => [...t].map((c, i) => c === '*' ? C(20 + i * 26, y, 7
 CAPS[11] = conMat({
   num: 11, titulo: 'Combinatoria: conteo con repetición', corto: 'combinatoria',
   mapa: [['listas'], ['almenos', 'subconjuntos', 'barras'], ['minimos'], ['elegir']],
-  fuera: 'Quedan afuera las regiones del círculo (sección 4.1, página 149): si entran, estudialas del libro.',
+  fuera: 'Quedan afuera las regiones del círculo (sección 5, páginas 149 y 150): si entran, estudialas del libro.',
   previo: 'Este capítulo usa el principio multiplicativo y el número combinatorio, de Matemática 2 y 3.',
   pregunta: '¿cuántas docenas distintas de facturas se pueden armar?',
 

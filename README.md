@@ -57,7 +57,7 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | Va o no va | Capítulo 11 §1.2 | `va-o-no-va` |
 | Puntos y barras | Capítulo 11 §2 | `puntos-y-barras` |
 | Primero, lo obligatorio | Capítulo 11 §3.1 | `primero-lo-obligatorio` |
-| Por qué son 31 | Capítulo 11 §4.1 | `cuerdas-y-regiones` |
+| Por qué son 31 | Capítulo 11 §5 | `cuerdas-y-regiones` |
 | Emparejar las barras | Capítulo 12 §1 | `emparejar-barras` |
 | Dar vuelta la pregunta | Capítulo 12 §2 | `dar-vuelta-la-pregunta` |
 | Diez listas iguales | Capítulo 12 §3 | `diez-listas` |
