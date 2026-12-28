@@ -166,7 +166,7 @@ CAPS[9] = conMat({
         ['En {y = ax^2}, el foco es {(0; [1/4a])}.', 'La directriz es {y = −[1/4a]}.'],
         ['Si el vértice se traslada, el foco y la directriz también.', ''],
         ['Con {a} negativo, el foco queda abajo del vértice.', 'Siempre está adentro de la curva.'],
-        ['Lo que llega paralelo al eje se refleja hacia el foco.', 'Por eso ahí va el receptor de una antena.'],
+        ['Lo que entra paralelo al eje se refleja hacia el foco.', 'Por eso ahí va el receptor de una antena.'],
         ['Todas las señales recorren el mismo camino y llegan juntas.', '']
       ],
       ejemplo: {
@@ -225,7 +225,7 @@ CAPS[9] = conMat({
     { t: 'parabola', q: 'Un punto de una parábola está a 6 del foco. ¿A cuánto está de la directriz?', ok: 1, ops: ['3', '6', '12'], err: { 0: 'Las dos distancias son iguales.', 2: 'Las dos distancias son iguales.' } },
     { t: 'parabola', q: 'El foco es (0; 7) y la directriz, {y = 1}. ¿Cuál es el vértice?', ok: 2, ops: ['(0; 0)', '(0; 3)', '(0; 4)'], err: { 0: 'El vértice no siempre es el origen.', 1: '3 es la distancia al foco. Falta sumarle 1.' } },
     { t: 'foco', q: '¿Cuál es el foco de {y = [1/4] x^2}?', ok: 0, ops: ['(0; 1)', '(0; 4)', '(0; {[1/4]})'], err: { 1: 'Es {[1/4a]}: uno sobre 1.', 2: 'Ese es el valor de {a}.' } },
-    { t: 'foco', q: 'Una señal llega paralela al eje de una antena parabólica. ¿Hacia dónde rebota?', ok: 1, ops: ['Hacia el vértice', 'Hacia el foco', 'Vuelve por donde vino'], err: { 0: 'El vértice es el fondo de la antena.', 2: 'Eso pasa solo con la que llega justo al vértice.' } },
+    { t: 'foco', q: 'Una señal entra paralela al eje de una antena parabólica. ¿Hacia dónde rebota?', ok: 1, ops: ['Hacia el vértice', 'Hacia el foco', 'Vuelve por donde vino'], err: { 0: 'El vértice es el fondo de la antena.', 2: 'Eso pasa solo con la que llega justo al vértice.' } },
     { t: 'zonas', q: '¿Cómo se escribe "a 3 o menos de (0; 0)"?', ok: 2, ops: ['{x^2 + y^2 < 9}', '{x^2 + y^2 ≤ 3}', '{x^2 + y^2 ≤ 9}'], err: { 0: 'Los que están justo a 3 también entran.', 1: 'Falta elevar 3 al cuadrado.' } },
     { t: 'zonas', q: 'Una zona pide {x > 1} e {y > 2}. ¿Cuál está en la zona?', ok: 0, ops: ['(4; 3)', '(4; 1)', '(1; 5)'], err: { 1: 'No cumple la segunda condición.', 2: '1 no es mayor que 1.' } }
   ],
@@ -260,7 +260,7 @@ CAPS[9].resumen = {
   ],
   foco: [
     ['Dónde está el foco', 'Se calcula con el coeficiente de {x^2}. Cuanto más abierta es la parábola, más lejos está.', '{y = [1/12] x^2}: {[12/4] = 3}. Foco (0; 3).', '{y = ax^2}: foco {(0; [1/4a])}', 'Si la parábola se traslada, el foco va con ella.'],
-    ['Para qué sirve', 'Todo lo que llega paralelo al eje rebota hacia el foco.', 'Una antena con el foco a 40 cm lleva el receptor a 40 cm del fondo.', '', '']
+    ['Para qué sirve', 'Todo lo que entra paralelo al eje rebota hacia el foco.', 'Una antena con el foco a 40 cm lleva el receptor a 40 cm del fondo.', '', '']
   ],
   zonas: [
     ['Cumplir todo a la vez', 'Dibujás cada condición y te quedás con la parte común.', 'A 5 o menos de (0; 0) y con {x > 3}: una parte del círculo.', '', 'El borde entra con {≤} y {≥}. Con {<} y {>} va punteado.']
