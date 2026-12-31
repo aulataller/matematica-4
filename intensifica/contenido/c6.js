@@ -104,7 +104,7 @@ CAPS[6] = conMat({
       ]
     },
     {
-      id: 'homografica', t: 'Función homográfica', sec: 'Sección 2', pag: '81 a 84', antes: ['hiperbola'],
+      id: 'homografica', t: 'Función homográfica', sec: 'Sección 2', pag: '81 a 83', antes: ['hiperbola'],
       meta: 'Llevar el cociente a la forma de una hipérbola movida.',
       esencial: [
         ['Dividí numerador por denominador.', 'Queda cociente + {[resto/divisor]}: una hipérbola movida.'],

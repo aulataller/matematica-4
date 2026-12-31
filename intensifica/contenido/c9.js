@@ -67,13 +67,13 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[9] = conMat({
   num: 9, titulo: 'Lugares geométricos: circunferencia y parábola', corto: 'lugares geométricos', neg: true,
   mapa: [['mediatriz'], ['circunferencia', 'parabola'], ['foco'], ['zonas']],
-  fuera: 'Queda afuera la prueba de que todas las parábolas tienen la misma forma (sección 3.1, página 128): si entra, estudiala del libro.',
+  fuera: 'Queda afuera la prueba de que todas las parábolas tienen la misma forma (sección 3.1, página 127): si entra, estudiala del libro.',
   previo: 'Este capítulo usa la distancia entre dos puntos, de Matemática 3, y la mediatriz, de Matemática 2.',
   pregunta: '¿qué forma tiene la ciclovía?',
 
   temas: [
     {
-      id: 'mediatriz', t: 'A igual distancia de dos puntos', sec: 'Sección 1', pag: '121 y 122', antes: [],
+      id: 'mediatriz', t: 'A igual distancia de dos puntos', sec: 'Sección 1', pag: '121 a 123', antes: [],
       meta: 'Pasar de una condición con distancias a una ecuación.',
       esencial: [
         ['Un lugar geométrico es el conjunto de todos los puntos que cumplen una condición, y solo ellos.', ''],
@@ -102,7 +102,7 @@ CAPS[9] = conMat({
       ]
     },
     {
-      id: 'circunferencia', t: 'Ecuación de la circunferencia', sec: 'Sección 2', pag: '122 a 125', antes: ['mediatriz'],
+      id: 'circunferencia', t: 'Ecuación de la circunferencia', sec: 'Sección 2', pag: '123 y 124', antes: ['mediatriz'],
       meta: 'Escribir y leer la ecuación de una circunferencia.',
       esencial: [
         ['Son los puntos que están a distancia {r} del centro.', ''],
