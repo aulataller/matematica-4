@@ -110,7 +110,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades de los logaritmos', sec: 'Sección 2', pag: '37 a 39', antes: ['definicion'],
+      id: 'propiedades', t: 'Propiedades de los logaritmos', sec: 'Sección 2', pag: '37 a 40', antes: ['definicion'],
       meta: 'Juntar, separar y cambiar de base.',
       esencial: [
         ['El logaritmo de un producto es una suma.', '{log_a (b · c) = log_a b + log_a c}'],
@@ -142,7 +142,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'funcion', t: 'La función logarítmica', sec: 'Sección 3', pag: '39 a 42', antes: ['definicion'],
+      id: 'funcion', t: 'La función logarítmica', sec: 'Sección 3', pag: '40 a 42', antes: ['definicion'],
       meta: 'Leer dominio, cero y asíntota, también si el gráfico se mueve.',
       esencial: [
         ['Es la inversa de la exponencial.', 'Intercambia entradas y salidas: si {2^3 = 8}, entonces {log_2 8 = 3}.'],
@@ -236,7 +236,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'escalas', t: 'Escalas logarítmicas', sec: 'Sección 5', pag: '44 y 45', antes: ['exponente'],
+      id: 'escalas', t: 'Escalas logarítmicas', sec: 'Sección 5', pag: '45 y 46', antes: ['exponente'],
       meta: 'Leer una escala logarítmica y el pH.',
       esencial: [
         ['En una escala logarítmica, avanzar lo mismo multiplica por lo mismo.', 'De 1 a 10 hay la misma distancia que de 10 a 100.'],
@@ -265,7 +265,7 @@ CAPS[3] = conMat({
       ]
     },
     {
-      id: 'inecuaciones', t: 'Inecuaciones exponenciales y logarítmicas', sec: 'Subsección 4.3', pag: '43 y 44', antes: ['exponente', 'adentro'],
+      id: 'inecuaciones', t: 'Inecuaciones exponenciales y logarítmicas', sec: 'Subsección 4.3', pag: '44 y 45', antes: ['exponente', 'adentro'],
       meta: 'Encontrar todos los valores que cumplen una desigualdad con la incógnita en el exponente o dentro de un logaritmo.',
       esencial: [
         ['El logaritmo decimal es creciente: conserva el orden.', 'Se puede aplicar a los dos miembros si son positivos.'],

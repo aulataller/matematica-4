@@ -69,13 +69,13 @@ const ruffini = (cs, a) => { const b = [cs[0]]; for (let i = 1; i < cs.length; i
 CAPS[5] = conMat({
   num: 5, titulo: 'Polinomios: división, raíces y factorización', corto: 'polinomios', neg: true,
   mapa: [['dividir'], ['resto'], ['raices', 'repetidas'], ['ecuaciones', 'boceto']],
-  fuera: 'Quedan afuera la división por un polinomio de grado 2 (sección 1, página 65) y las pruebas de unicidad y de las raíces fraccionarias (páginas 66 y 69): si entran, estudialas del libro.',
+  fuera: 'Quedan afuera la división por un polinomio de grado 2 (sección 1, página 66) y las pruebas de unicidad y de las raíces fraccionarias (páginas 67 y 70): si entran, estudialas del libro.',
   previo: 'Este capítulo usa <a href="#4/signos">raíces y signo</a> (capítulo 4) y la fórmula resolvente, de Matemática 3.',
   pregunta: '¿qué medidas puede tener una caja si se conoce su volumen?',
 
   temas: [
     {
-      id: 'dividir', t: 'División de polinomios', sec: 'Sección 1', pag: '64 a 67', antes: [],
+      id: 'dividir', t: 'División de polinomios', sec: 'Sección 1', pag: '65 a 68', antes: [],
       meta: 'Dividir por {x − a} y controlar el resultado.',
       esencial: [
         ['Dividendo = divisor · cociente + resto.', 'Igual que con los naturales. El resto es 0 o tiene menor grado que el divisor.'],
@@ -105,7 +105,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'resto', t: 'Teorema del resto y factorización', sec: 'Sección 2', pag: '67 y 68', antes: ['dividir'],
+      id: 'resto', t: 'Teorema del resto y factorización', sec: 'Sección 2', pag: '68 y 69', antes: ['dividir'],
       meta: 'Saber el resto sin dividir y reconocer un factor.',
       esencial: [
         ['El resto de dividir {P} por {x − a} es {P(a)}.', 'Porque en {a} el divisor vale 0 y solo queda el resto.'],
@@ -132,7 +132,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'raices', t: 'Raíces enteras y racionales', sec: 'Sección 3', pag: '68 a 70', antes: ['resto'],
+      id: 'raices', t: 'Raíces enteras y racionales', sec: 'Sección 3', pag: '70 a 72', antes: ['resto'],
       meta: 'Armar la lista de candidatas y factorizar por completo.',
       esencial: [
         ['Si los coeficientes son enteros, una raíz entera divide al término independiente.', 'En {x^3 − 4x^2 + x + 6} se prueban 1, 2, 3, 6 y sus opuestos.'],
@@ -162,7 +162,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'repetidas', t: 'Multiplicidad de una raíz', sec: 'Sección 4', pag: '70 a 73', antes: ['resto'],
+      id: 'repetidas', t: 'Multiplicidad de una raíz', sec: 'Sección 4', pag: '72 a 75', antes: ['resto'],
       meta: 'Saber si el gráfico cruza el eje o solo lo toca.',
       esencial: [
         ['La multiplicidad es cuántas veces aparece el factor.', 'En {(x − 2)^3(x + 1)^2}, el 2 tiene multiplicidad 3 y el −1, 2.'],
@@ -191,7 +191,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones polinómicas', sec: 'Sección 5', pag: '73 a 75', antes: ['raices', 'repetidas'],
+      id: 'ecuaciones', t: 'Ecuaciones e inecuaciones polinómicas', sec: 'Sección 5', pag: '75 y 76', antes: ['raices', 'repetidas'],
       meta: 'Resolver sin perder soluciones.',
       esencial: [
         ['Llevá todo a un miembro y factorizá.', 'Un producto es 0 solo si algún factor es 0.'],
@@ -218,7 +218,7 @@ CAPS[5] = conMat({
       ]
     },
     {
-      id: 'boceto', t: 'De la fórmula al gráfico', sec: 'Subsección 4.3', pag: '72 y 73', antes: ['raices', 'repetidas'],
+      id: 'boceto', t: 'De la fórmula al gráfico', sec: 'Subsección 4.3', pag: '74 y 75', antes: ['raices', 'repetidas'],
       meta: 'Factorizar un polinomio y dibujar su gráfico sin una tabla larga.',
       esencial: [
         ['Primero, factorizá.', 'Buscá una raíz entre los divisores del término independiente y dividí.'],

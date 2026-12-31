@@ -67,7 +67,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[1] = conMat({
   num: 1, titulo: 'Sucesiones: aritméticas y geométricas', corto: 'sucesiones', neg: true,
   mapa: [['regla', 'reales'], ['aritmetica', 'geometrica'], ['sumarit', 'sumgeo'], ['equilibrio']],
-  fuera: 'Quedan afuera la sucesión de Fibonacci (sección 1, página 9) y el gráfico en escalera del equilibrio (sección 5.1, página 17): si entran, estudialos del libro.',
+  fuera: 'Quedan afuera la sucesión de Fibonacci (sección 1, página 9) y el gráfico en escalera del equilibrio (sección 5.1, página 18): si entran, estudialos del libro.',
   previo: 'Este capítulo usa la función lineal, de Matemática 2. El libro la repasa en la página 10.',
   pregunta: '¿conviene cobrar siempre lo mismo o empezar con poco y duplicar?',
 
@@ -154,7 +154,7 @@ CAPS[1] = conMat({
       ]
     },
     {
-      id: 'geometrica', t: 'Sucesiones geométricas', sec: 'Sección 3', pag: '11 y 12', antes: ['regla'],
+      id: 'geometrica', t: 'Sucesiones geométricas', sec: 'Sección 3', pag: '11 a 13', antes: ['regla'],
       meta: 'Encontrar cualquier término cuando siempre se multiplica por lo mismo.',
       esencial: [
         ['Es geométrica si se multiplica siempre por el mismo número.', 'Ese número es la razón, {q}.'],
