@@ -67,7 +67,7 @@ function circ({ pts = [], segs = [], textos = [], arcos: ar = [], rot = '', r = 
 CAPS[2] = conMat({
   num: 2, titulo: 'Función exponencial: crecimiento y decrecimiento', corto: 'función exponencial', neg: true,
   mapa: [['entre'], ['funcion'], ['mover', 'encontrar'], ['comparar', 'interes']],
-  fuera: 'Quedan afuera los exponentes irracionales (sección 1, página 23) y las pruebas de la sección 2.2 (página 25) y de la 5 (páginas 31 y 32): si entran, estudialos del libro.',
+  fuera: 'Quedan afuera los exponentes irracionales (sección 1, página 23) y las pruebas de la sección 2.2 (página 25) y de la 5 (páginas 32 y 33): si entran, estudialos del libro.',
   previo: 'Este capítulo usa <a href="#1/geometrica">sucesiones geométricas</a> (capítulo 1).',
   pregunta: '¿cuánto medicamento queda a mitad de camino entre dos mediciones?',
 
@@ -222,7 +222,7 @@ CAPS[2] = conMat({
       ]
     },
     {
-      id: 'comparar', t: 'Crecimiento lineal, cuadrático y exponencial', sec: 'Sección 5', pag: '31 a 33', antes: ['encontrar'],
+      id: 'comparar', t: 'Crecimiento lineal, cuadrático y exponencial', sec: 'Sección 5', pag: '32 y 33', antes: ['encontrar'],
       meta: 'Reconocer en una tabla si es lineal, cuadrática o exponencial.',
       esencial: [
         ['Miralas con entradas a pasos iguales.', 'Si no, las restas y los cocientes engañan.'],
@@ -259,7 +259,7 @@ CAPS[2] = conMat({
       ]
     },
     {
-      id: 'interes', t: 'Interés compuesto e inflación', sec: 'Subsección 4.3', pag: '30', antes: ['encontrar'],
+      id: 'interes', t: 'Interés compuesto e inflación', sec: 'Subsección 4.3', pag: '30 y 31', antes: ['encontrar'],
       meta: 'Calcular aumentos seguidos y saber si alcanza para comprar más o menos que antes.',
       esencial: [
         ['Cada aumento es una multiplicación.', 'Sumar un 5 % es multiplicar por 1,05.'],
